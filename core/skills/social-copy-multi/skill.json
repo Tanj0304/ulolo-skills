@@ -1,0 +1,32 @@
+{
+  "id": "social-copy-multi",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "一稿多投改写",
+  "summary": "一份内容改成多平台版本：事实卡锁定 + 六平台规格表 + 逐版回核，附合规红线",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "一稿多投改写",
+        "en": "Multi-Platform Copy Rewriter"
+      },
+      "display_description": {
+        "zh": "把一份核心内容改写成适配多个内容平台的版本：先抽事实卡逐字锁定价格、时间、地点、名额、承诺与免责，再按小红书、抖音口播、视频号、朋友圈、公众号、微博六个平台的规格表改写钩子、长度、结构、语气与排版，最后逐版对照事实卡交叉核对并给事实核对表；附绝对化表述、效果承诺、无依据价格对比等合规红线清单。",
+        "en": "Rewrites one piece of content for multiple channels: lock the facts first (price, time, place, quota, promises, disclaimers), then adapt hook, length, structure, tone and layout per platform, and finally re-check every version against the fact sheet with a comparison table, plus compliance red lines."
+      },
+      "description": "用户要一稿多投、改写文案、写小红书/抖音口播/视频号/朋友圈/公众号/微博版本，或做平台适配时使用；先锁事实卡再改写，逐版回核数字与承诺，不用绝对化表述与未授权素材。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

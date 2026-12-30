@@ -27,23 +27,23 @@ Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** =
 | Domain | Skill | What it does | Needs connector | Status |
 |---|---|---|---|---|
 | Content | `outdoor-post-builder` | Scattered route notes → 11-section bilingual activity post + itinerary/cost/sign-up copy + multi-platform blurbs | No | ready |
-| Content | `social-copy-multi` | One draft re-cut for Xiaohongshu / Douyin / Shipinhao / Moments / WeChat article, respecting per-platform limits | No | planned |
-| Content | `poster-brief` | Poster / cover brief: size, key visual, text hierarchy spec | Yes (render) | planned |
+| Content | `social-copy-multi` | One draft into six channels (Xiaohongshu, Douyin script, Shipinhao, Moments, WeChat article, Weibo) with a locked fact sheet and per-version re-check | No | ready |
+| Content | `poster-brief` | Poster / cover brief: size and placement, three-level hierarchy, four-part key visual, acceptance checklist (renders when generation is available) | No | ready |
 | Customer & orders | `outdoor-daily-ops` | Shop daily-ops entry point: group-date audit, today's sign-ups, to-do rollup, export, covers & materials, early-bird pricing, virtual sign-up counts, group confirmation | Yes | ready |
 | Customer & orders | `outdoor-customer-service` | Inquiry / refund / review reply scripts wired to today's to-dos | Yes (read) | planned |
 | Product & activity | `ulolo-team-building-planner` | Needs diagnosis → 2–3 option comparison, agenda, icebreakers, budget, safety plan, announcement copy | No | ready |
 | Product & activity | `outdoor-activity-launch` | Create activity → group dates → early bird → three-spec materials → cover → pre-launch checklist | Yes (write) | planned |
 | Social matrix | `mzg-publish-sop` | Full publishing flow: accounts → fields → materials → validate → similarity → dry-run → confirmed publish → result check | Yes | ready |
 | Social matrix | `mzg-account-matrix` | Account & environment management: provisioning, posting windows, personas, frequent places, proxy pool (read-only) | Yes (write) | planned |
-| Data & reporting | `daily-report` | Daily / weekly business report: sign-ups, publishing, to-dos, rankings → structured report + one recommendation | Yes (read) | planned |
-| Data & reporting | `data-reconcile` | Reconciliation and triage: orders / refunds / publish failures by symptom → diagnostic path | Yes (read) | planned |
+| Data & reporting | `daily-report` | Seven-section daily and comparison-based weekly report from read-only tools, with explicit data gaps | Yes (read) | ready |
+| Data & reporting | `data-reconcile` | Reconciliation and triage: three comparison tables plus a publish-failure decision tree, output as an ID-level discrepancy list | Yes (read) | ready |
 | General office | `meeting-notes` | Three-layer minutes (attributed discussion / numbered decisions / six-field actions) plus full, summary and per-owner versions | No | ready |
 | General office | `doc-builder` | Four-part documents (problem, judgment, action, acceptance), SOP and external-letter skeletons, language discipline and checklist | No | ready |
 | General office | `sheet-analyst` | Definitions first → eight health checks → reconcile meanings → four-step anomaly isolation → conclusion/evidence/action report | No | ready |
 | General office | `deck-builder` | One-line thesis, storyline, page budget, per-slide cards (conclusion title, three points, evidence, script) | No | ready |
 | General office | `email-composer` | Five registers, subject-states-the-ask skeleton, four-stage follow-up, notice templates, pre-send check | No | ready |
 
-> Skills marked "planned" are never shipped as empty shells. Currently **9 ready / 7 planned**; the five general-office skills need no connector — clone and use.
+> Skills marked "planned" are never shipped as empty shells. Currently **13 ready / 3 planned**; the five general-office skills need no connector — clone and use.
 
 ---
 
@@ -72,7 +72,7 @@ Output: two packages in `dist/trae/`, where the zip root *is* the plugin root (`
 
 | Package | Contents | Connector |
 |---|---|---|
-| `ulolo-outdoor-ops-<version>.zip` | Four outdoor-ops skills (activity posts, team building, daily SOPs, publishing SOP) | Required |
+| `ulolo-outdoor-ops-<version>.zip` | Eight outdoor-ops skills (activity posts, multi-platform copy, poster briefs, team building, daily SOPs, reports, reconciliation, publishing SOP) | Required |
 | `ulolo-office-kit-<version>.zip` | Five office skills (minutes, docs, spreadsheets, decks, email) | Not needed |
 
 Import into Trae's plugin directory; for the connector you may also configure it manually with `connectors/ulolo-mzg/mcp.template.json`.
@@ -84,11 +84,11 @@ node build/build.mjs --platform workbuddy
 node build/zip.mjs --platform workbuddy
 ```
 
-Eleven zips land in `dist/workbuddy/` (9 skills + connector + expert), each with a single top-level folder named after the asset — submit them one by one:
+Fifteen zips land in `dist/workbuddy/` (13 skills + connector + expert), each with a single top-level folder named after the asset — submit them one by one:
 
 | zip | Contents |
 |---|---|
-| `mzg-publish-sop.zip` and 8 siblings | One skill (`SKILL.md` + templates) |
+| `mzg-publish-sop.zip` and 12 siblings | One skill (`SKILL.md` + templates) |
 | `ulolo-mzg-connector.zip` | Connector (`connector-meta.json`, `token-schema.json`, `mcp.json`, icon, bundled skill) |
 | `outdoor-activity-expert.zip` | Expert (`.codebuddy-plugin/plugin.json`, persona, avatar, bundled skills) |
 

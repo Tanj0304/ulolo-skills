@@ -1,0 +1,41 @@
+{
+  "id": "daily-report",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "经营日报与周报",
+  "summary": "只读取数出日报（七段）与周报（环比 + Top/Bottom + 发布产出），数字带口径、缺口明示",
+  "requires": {
+    "connector": "ulolo-mzg",
+    "tools": {
+      "read": [
+        "mzg_outdoor_signup_export",
+        "mzg_outdoor_today_todos",
+        "mzg_outdoor_popular_activities",
+        "mzg_publish_task_stats",
+        "mzg_publish_records",
+        "mzg_publish_metrics",
+        "mzg_outdoor_audit",
+        "mzg_whoami"
+      ],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "经营日报与周报",
+        "en": "Daily & Weekly Ops Report"
+      },
+      "display_description": {
+        "zh": "用只读工具产出户外门店经营日报与周报：先确认 Key 权限，再按采集矩阵取报名名单、今日待办、热门活动、发布任务状态、发稿记录、发布指标与活动审计；日报固定七段（一句话结论、关键数字、异常、发布情况、今日待办、明日重点、数据缺口），周报做环比与 Top/Bottom 活动并给三条结论。全程只读，数字带口径，取不到的数据写缺口不估算。",
+        "en": "Produces daily and weekly store operations reports from read-only tools: confirm key permissions, pull sign-up exports, today to-dos, popular activities, publish task stats, publish records, publish metrics and activity audit, then write a fixed seven-section daily report or a comparison-based weekly with top/bottom activities and three conclusions."
+      },
+      "description": "用户要日报、周报、经营报表、今天/本周运营情况或向上汇报数据时使用；按采集矩阵只读取数，日报七段周报对比，数字带口径、缺口明示，不调用写工具。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

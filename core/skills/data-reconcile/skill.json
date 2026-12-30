@@ -1,0 +1,43 @@
+{
+  "id": "data-reconcile",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "对账与异常分诊",
+  "summary": "三张对照表逐单比对 + 发布失败决策树，输出带单号的差异清单与一条下一步",
+  "requires": {
+    "connector": "ulolo-mzg",
+    "tools": {
+      "read": [
+        "mzg_outdoor_signup_export",
+        "mzg_publish_tasks",
+        "mzg_task_status",
+        "mzg_publish_task_stats",
+        "mzg_publish_records",
+        "mzg_outdoor_activity_detail",
+        "mzg_outdoor_audit",
+        "mzg_probe_login",
+        "mzg_channel_status",
+        "mzg_whoami"
+      ],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "对账与异常分诊",
+        "en": "Reconciliation & Failure Triage"
+      },
+      "display_description": {
+        "zh": "面向订单、报名与内容发布的对账排障：先确认权限，再用只读工具把报名导出、发布任务、任务详情、发稿记录、登录态、通道状态、活动详情与活动审计拉齐，按三张对照表（报名对收款、任务对发稿记录、活动配置对线上展示）逐单比对，输出含单号、差额、原因假设、验证方法与建议动作的差异清单；发布失败按决策树定位（登录态 → 通道 → 任务详情 → 素材字段 → 平台限制）。全程只读。",
+        "en": "Reconciliation and triage for orders, sign-ups and publishing: pull read-only data into three comparison tables, list every discrepancy with order or task ID, gap, hypothesis, verification and next action, and walk a decision tree (login state, channel, task detail, assets and fields, platform limits) to locate publish failures. Read-only throughout."
+      },
+      "description": "用户要对账、查差多少、发布失败、任务卡住、退款没到、报名数不一致或要求排查时使用；给带单号的差异清单与决策树结论，全程只读、不改数据、不猜金额。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

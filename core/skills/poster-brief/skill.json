@@ -1,0 +1,32 @@
+{
+  "id": "poster-brief",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "海报与封面 Brief",
+  "summary": "海报/封面规格化：尺寸用途、三级信息层级、主视觉四要素、配色字体与可读性、验收清单",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "海报与封面 Brief",
+        "en": "Poster & Cover Brief"
+      },
+      "display_description": {
+        "zh": "把「我要一张海报」变成可交付的规格：先定尺寸与用途（小红书竖图、视频封面、公众号头图、详情页、电商主图、印刷），再排三级信息层级（主标题/支撑信息/角标），用主体、场景、光线、色调四要素描述主视觉，给出配色与字体约束、可读性与安全区规则、八条验收清单；具备图像生成能力时按 brief 直接出图并回交，否则输出 brief 与生成描述句交设计执行。",
+        "en": "Turns \"I need a poster\" into a spec: size and placement, three-level information hierarchy, a four-part key-visual description (subject, scene, light, palette), colour and type constraints, readability and safe-area rules, and an eight-point acceptance checklist - generating the image when image generation is available, otherwise handing over the brief and prompt."
+      },
+      "description": "用户要做海报、封面、主图、banner、活动头图或要设计需求说明时使用；给尺寸、信息层级、主视觉描述与验收清单，有生成能力则直接出图，不用未授权肖像与虚假促销。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

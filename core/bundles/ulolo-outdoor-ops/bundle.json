@@ -1,8 +1,8 @@
 {
   "id": "ulolo-outdoor-ops",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "license": "Apache-2.0",
-  "description": "Outdoor activity operations toolkit for solo operators and clubs: turn scattered route notes into publish-ready bilingual activity posts, plan team building and group activities, run daily outdoor ops SOPs, and publish to Xiaohongshu / Douyin / Kuaishou / Shipinhao / Weibo through the Ulolo MCP connector with validate and dry-run before publishing.",
+  "description": "Outdoor activity operations toolkit for solo operators and clubs: turn scattered route notes into publish-ready bilingual activity posts, rewrite one draft for Xiaohongshu / Douyin / Shipinhao / Moments / WeChat / Weibo, brief and generate posters and covers, plan team building and group activities, run daily outdoor ops SOPs and store reports, reconcile sign-ups and failed publishes with a decision tree, and publish through the Ulolo MCP connector with validate and dry-run before publishing.",
   "i18n": {
     "display_name": {
       "en": "Ulolo Outdoor Ops",
@@ -10,9 +10,9 @@
       "ja": "Ulolo アウトドア運営"
     },
     "description": {
-      "en": "Write bilingual activity posts, plan team building, run daily outdoor SOPs, and publish across platforms through the Ulolo connector",
-      "zh-cn": "写中英双语活动帖、策划团建与活动、执行户外日常 SOP，并通过优啰连接器分发到小红书/抖音/快手/视频号/微博",
-      "ja": "バイリンガルなイベント投稿の作成、チームビルディング企画、日次 SOP の実行、各プラットフォームへの配信"
+      "en": "Bilingual activity posts, multi-platform copy, poster briefs, team building, daily SOPs and store reports, reconciliation, and publishing through the Ulolo connector",
+      "zh-cn": "写中英双语活动帖、一稿多投改写、海报 brief、团建策划、日常 SOP 与经营日报、对账排障，并通过优啰连接器分发到小红书/抖音/快手/视频号/微博",
+      "ja": "バイリンガル投稿、マルチプラットフォーム文案、ポスター brief、チームビルディング、日次 SOP と店舗レポート、突合、各プラットフォームへの配信"
     }
   },
   "author": {
@@ -25,6 +25,10 @@
     "activity",
     "team-building",
     "content",
+    "copywriting",
+    "poster",
+    "report",
+    "reconciliation",
     "publishing",
     "xiaohongshu",
     "douyin",
@@ -33,8 +37,8 @@
   ],
   "interface": {
     "displayName": "优啰户外运营",
-    "shortDescription": "户外活动帖、团建策划、日常运营 SOP 与多平台分发的成套能力",
-    "longDescription": "面向户外一人公司、俱乐部与领队的运营工具箱：把零散线路信息整理成 11 章节中英双语活动帖；按需求诊断输出团建方案对比、流程时间表、破冰分组、预算与安全预案；提供户外日常运营指令 SOP；并可通过优啰连接器在获得授权后校验、预检并分发内容到小红书、抖音、快手、视频号、微博，回读发布结果。所有工具调用都在你填写的商户级 API Key 授权范围内执行。",
+    "shortDescription": "活动帖、一稿多投、海报 brief、团建策划、日常 SOP、经营日报与对账分诊的成套能力",
+    "longDescription": "面向户外一人公司、俱乐部与领队的运营工具箱，八项能力覆盖「出内容—做素材—办活动—看数据—发出去」：把零散线路信息整理成 11 章节中英双语活动帖；把一份内容改写成各平台可用的版本并逐版回核事实；把海报需求变成含尺寸、信息层级与主视觉描述的 brief；按需求诊断输出团建方案对比、流程时间表、破冰分组、预算与安全预案；提供户外日常运营指令 SOP；用只读工具出经营日报与周报；用三张对照表与决策树做对账排障；并可通过优啰连接器在获得授权后校验、预检并分发内容到小红书、抖音、快手、视频号、微博，回读发布结果。所有工具调用都在你填写的商户级 API Key 授权范围内执行。",
     "developerName": "ulolo",
     "category": "Productivity",
     "capabilities": [
@@ -47,9 +51,11 @@
     "termsOfServiceURL": "https://www.youluo.live/legal/terms.html",
     "defaultPrompt": [
       "把这条徒步线路整理成 11 章节中英双语活动帖，缺什么先一次问我",
+      "把这条招募文案改成小红书、抖音口播和朋友圈三个版本，价格和时间不能改",
+      "帮我出一张周末活动海报的 brief，主标题、时间和价格要一眼看清",
       "帮我策划一天的户外团建：方案对比、流程表、破冰游戏和预算",
-      "把这条活动内容校验查重后分发到小红书和抖音，先预检再发布",
-      "按户外日常运营 SOP 检查今天的账号、素材和发布任务"
+      "出今天的经营日报：报名、待办、发布情况，再加一句结论",
+      "后台显示报名 32 人但我导出只有 29 个，帮我找出差在哪"
     ],
     "brandColor": "#0F766E",
     "composerIcon": "./assets/app-icon.svg",
@@ -60,7 +66,11 @@
     "mzg-publish-sop",
     "outdoor-daily-ops",
     "outdoor-post-builder",
-    "ulolo-team-building-planner"
+    "ulolo-team-building-planner",
+    "social-copy-multi",
+    "poster-brief",
+    "daily-report",
+    "data-reconcile"
   ],
   "connector": {
     "id": "ulolo-mzg",
@@ -68,5 +78,5 @@
       "mzg-publish-sop"
     ]
   },
-  "note": "包级清单：声明本包包含哪些技能、面向市场的对外文案。license 从源稿的 Proprietary 纠正为 Apache-2.0（本仓对外授权口径）。"
+  "note": "包级清单：声明本包包含哪些技能、面向市场的对外文案。license 从源稿的 Proprietary 纠正为 Apache-2.0（本仓对外授权口径）。2.1.0 起加入一稿多投、海报 brief、经营日报、对账分诊四项。"
 }
