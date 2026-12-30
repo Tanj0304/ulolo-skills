@@ -1,0 +1,32 @@
+{
+  "id": "sheet-analyst",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "表格清洗与异常定位",
+  "summary": "表格分析全流程：先定口径、八项数据体检、口径对齐、四步异常定位、结论—证据—动作三段式汇报",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "表格清洗与异常定位",
+        "en": "Spreadsheet Cleanup & Anomaly Analysis"
+      },
+      "display_description": {
+        "zh": "面向日常报表与业务数据表：先定口径（指标定义、时间窗、统计边界、维度粒度）再动手，做八项数据体检（规模、主键唯一、重复、空值、类型、单位、极值、口径列），对齐同名不同义与口径漂移，用贡献度分解、量价分解、分层下钻、交叉对账定位异常，最后按「结论—证据—动作」三段式汇报。全程不覆盖原表、保留清洗日志、结论可复算。",
+        "en": "A full workflow for business spreadsheets: lock definitions before touching data, run eight health checks, reconcile mismatched meanings and drifting definitions, isolate anomalies via contribution, volume-price, drill-down and cross-reconciliation, then report as conclusion, evidence and action. Never overwrites the source file and keeps every step reproducible."
+      },
+      "description": "用户要分析表格、清洗数据、对账、定位异常、解读报表或解释同比环比时使用；先定口径再出数，给出异常位置与验证方法，不编造缺失数据、不把相关当因果。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

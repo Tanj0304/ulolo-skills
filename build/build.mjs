@@ -292,6 +292,8 @@ function buildBundlePackages(profile, outRoot, skillsBase) {
     if (!fs.statSync(dir).isDirectory()) continue;
     const b = JSON.parse(fs.readFileSync(path.join(dir, 'bundle.json'), 'utf8'));
     const pkgDir = path.join(outRoot, b.id);
+    // 无连接器的包（纯方法论技能）不该带 mcp 声明，否则宿主会去连一个不存在的服务
+    const hasConn = Boolean(b.connector);
 
     writeJSON(path.join(pkgDir, profile.package.manifest), {
       name: b.id,
@@ -303,7 +305,7 @@ function buildBundlePackages(profile, outRoot, skillsBase) {
       license: b.license,
       keywords: b.keywords,
       skills: './skills/',
-      mcp: './.mcp.json',
+      ...(hasConn ? { mcp: './.mcp.json' } : {}),
       interface: b.interface,
     });
 
@@ -314,22 +316,24 @@ function buildBundlePackages(profile, outRoot, skillsBase) {
       description: `${b.interface?.shortDescription ?? b.id}（TRAE 插件包）`,
     });
 
-    writeJSON(path.join(pkgDir, profile.package.mcp), {
-      inputs: [{
-        id: 'MZG_API_KEY',
-        type: 'promptString',
-        description: '优啰（媒掌柜）商户级 API Key，需含 merchant:mzg:open 权限；在商户端「设置 → API Key」获取',
-        password: true,
-      }],
-      mcpServers: {
-        [conn.server_key]: {
-          type: 'streamableHttp',
-          url: conn.url,
-          headers: { [conn.credential.header]: '${input:MZG_API_KEY}' },
-          timeout: 30000,
+    if (hasConn) {
+      writeJSON(path.join(pkgDir, profile.package.mcp), {
+        inputs: [{
+          id: 'MZG_API_KEY',
+          type: 'promptString',
+          description: '优啰（媒掌柜）商户级 API Key，需含 merchant:mzg:open 权限；在商户端「设置 → API Key」获取',
+          password: true,
+        }],
+        mcpServers: {
+          [conn.server_key]: {
+            type: 'streamableHttp',
+            url: conn.url,
+            headers: { [conn.credential.header]: '${input:MZG_API_KEY}' },
+            timeout: 30000,
+          },
         },
-      },
-    });
+      });
+    }
 
     const iconSrc = path.join(dir, 'assets', 'app-icon.svg');
     if (!fs.existsSync(iconSrc)) throw new Error(`${b.id} 缺少 assets/app-icon.svg`);

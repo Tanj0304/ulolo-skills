@@ -1,0 +1,32 @@
+{
+  "id": "deck-builder",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "提案与复盘大纲",
+  "summary": "演示大纲与逐页文案：一句话主张、故事线、页数预算、结论式页标题 + 三条要点 + 证据 + 30 秒口播 + 预备问答",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "提案与复盘大纲",
+        "en": "Deck Outline & Slide Copy"
+      },
+      "display_description": {
+        "zh": "把想法、数据或已有材料整理成演示大纲与逐页文案：先问清受众/场合/时长/要什么决策/已有素材，用一句话主张定全篇，按 SCQA 或问题—方案—证据—行动搭故事线，按分钟数配页数预算，每页一张卡片（结论式页标题、三条要点、证据与口径、30 秒口播、预备问答），并给图表选择表。输出可导入工具的 Markdown 大纲，不声称已生成演示文件。",
+        "en": "Turns ideas into a deck outline and per-slide copy: clarify audience, occasion, time, the decision wanted and existing material; fix one thesis sentence; pick a storyline; budget pages by minutes; write one card per slide with a conclusion-style title, three points, evidence, a 30-second script and prepared Q&A, plus a chart-type chooser."
+      },
+      "description": "用户要做 PPT、演示大纲、提案、路演、复盘分享、汇报材料或写讲稿时使用；先定一句话主张与故事线，每页一个结论并配证据与口播，不放无来源数字。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

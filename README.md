@@ -37,13 +37,13 @@
 | 自媒体矩阵 | `mzg-account-matrix` | 账号矩阵与环境管理：建场、发布时段、人物画像、常用地点、代理池只读 | 是（写） | 规划中 |
 | 数据与报表 | `daily-report` | 经营日报 / 周报：报名、发布、待办、排行 → 结构化报表 + 一句建议 | 是（只读） | 规划中 |
 | 数据与报表 | `data-reconcile` | 对账与异常分诊：订单 / 退款 / 发布失败按现象给排查路径 | 是（只读） | 规划中 |
-| 通用办公 | `meeting-notes` | 会议纪要与待办分派（发言归属、决议、行动项三层） | 否 | 规划中 |
-| 通用办公 | `doc-builder` | SOP / 方案 / 对外文书的结构化写作 | 否 | 规划中 |
-| 通用办公 | `sheet-analyst` | 表格清洗、口径对齐、异常定位、汇报结论 | 否 | 规划中 |
-| 通用办公 | `deck-builder` | 提案 / 复盘 PPT 大纲与逐页文案 | 否 | 规划中 |
-| 通用办公 | `email-composer` | 商务邮件 / 通知 / 催办，语气分级 | 否 | 规划中 |
+| 通用办公 | `meeting-notes` | 会议纪要三层结构（发言归属 / 编号决议 / 六要素行动项）+ 三版分发稿 | 否 | 已就绪 |
+| 通用办公 | `doc-builder` | 四段式文档（问题—判断—动作—验收）、SOP 与对外文书骨架、语言纪律与自检 | 否 | 已就绪 |
+| 通用办公 | `sheet-analyst` | 先定口径 → 八项体检 → 口径对齐 → 四步异常定位 → 结论/证据/动作汇报 | 否 | 已就绪 |
+| 通用办公 | `deck-builder` | 一句话主张 + 故事线 + 页数预算 + 逐页卡片（结论式标题/三要点/证据/口播） | 否 | 已就绪 |
+| 通用办公 | `email-composer` | 五级语气、主题即结论的邮件骨架、四阶催办、通知模板、发送前检查 | 否 | 已就绪 |
 
-> 标「规划中」的技能不会以可用形态出现——本仓不放空壳。
+> 标「规划中」的技能不会以可用形态出现——本仓不放空壳。当前 **9 个已就绪 / 7 个规划中**；通用办公五件套不依赖连接器，克隆下来即可用。
 
 ---
 
@@ -68,7 +68,14 @@ node build/build.mjs --platform trae
 node build/zip.mjs --platform trae
 ```
 
-产物 `dist/trae/ulolo-outdoor-ops-<version>.zip`，zip 根即插件根（`package.json` / `.trae-plugin/plugin.json` / `.mcp.json` / `assets/` / `skills/`）。导入 Trae 的插件目录即可，也可按 `connectors/ulolo-mzg/mcp.template.json` 在 MCP 设置里手配。
+产物 `dist/trae/` 下两个包，zip 根即插件根（`package.json` / `.trae-plugin/plugin.json` / `assets/` / `skills/`）：
+
+| 包 | 内容 | 连接器 |
+|---|---|---|
+| `ulolo-outdoor-ops-<version>.zip` | 户外运营四技能（活动帖、团建、日常 SOP、发布 SOP） | 需要 |
+| `ulolo-office-kit-<version>.zip` | 通用办公五技能（纪要、文档、表格、演示、邮件） | 不需要 |
+
+导入 Trae 的插件目录即可；需要连接器时也可按 `connectors/ulolo-mzg/mcp.template.json` 在 MCP 设置里手配。
 
 ### 方式三：WorkBuddy
 
@@ -77,11 +84,11 @@ node build/build.mjs --platform workbuddy
 node build/zip.mjs --platform workbuddy
 ```
 
-产物 `dist/workbuddy/` 下 6 个 zip，每个 zip 顶层是与资产同名的目录，按开放平台要求逐个提交：
+产物 `dist/workbuddy/` 下 11 个 zip（9 技能 + 连接器 + 专家），每个 zip 顶层是与资产同名的目录，按开放平台要求逐个提交：
 
 | zip | 内容 |
 |---|---|
-| `mzg-publish-sop.zip` 等 4 个 | 单个技能（`SKILL.md` + 附带模板） |
+| `mzg-publish-sop.zip` 等 9 个 | 单个技能（`SKILL.md` + 附带模板） |
 | `ulolo-mzg-connector.zip` | 连接器（`connector-meta.json` / `token-schema.json` / `mcp.json` / 图标 / 内嵌技能） |
 | `outdoor-activity-expert.zip` | 专家（`.codebuddy-plugin/plugin.json` / 人设 / 头像 / 内置技能） |
 

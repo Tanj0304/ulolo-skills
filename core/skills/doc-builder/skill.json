@@ -1,0 +1,32 @@
+{
+  "id": "doc-builder",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "结构化文档写作",
+  "summary": "把零散想法整理成可评审文档：内部四段式（问题—判断—动作—验收）、SOP 与对外文书专用骨架、语言纪律与自检清单",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "结构化文档写作",
+        "en": "Structured Document Builder"
+      },
+      "display_description": {
+        "zh": "把零散想法、聊天记录或草稿整理成可评审、可执行的文档：内部方案与评审材料用「问题—判断—动作—验收」四段式，作业规范用「触发/前置/步骤/异常/留痕」骨架，对外文书用「背景/诉求/方案与边界/成本周期/责任」骨架；配套语言纪律（结论前置、动词开头、禁用模糊词清单）与交付前八条自检。不编造事实与数字，未确认项用占位符。",
+        "en": "Turns scattered notes into reviewable documents: a four-part frame (problem, judgment, action, acceptance) for internal proposals, a trigger/prerequisite/steps/exceptions/audit-trail skeleton for SOPs, and a background/ask/scope/cost/responsibility skeleton for external letters, plus language discipline and an eight-point pre-delivery checklist."
+      },
+      "description": "用户要写方案、SOP、复盘、评审材料、立项报告、对外说明或整理成文档时使用；按文种套四段式或专用骨架，结论前置、动作带责任人与验收，不编造事实与数字。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

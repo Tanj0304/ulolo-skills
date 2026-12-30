@@ -112,9 +112,15 @@ function emit(target, entries) {
 }
 
 function zipTrae() {
-  const dir = path.join(DIST, 'trae', 'ulolo-outdoor-ops');
-  const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
-  emit(path.join(DIST, 'trae', `ulolo-outdoor-ops-${pkg.version}.zip`), collect(dir, ''));
+  const base = path.join(DIST, 'trae');
+  if (!fs.existsSync(base)) throw new Error('dist/trae 不存在，先跑 build.mjs --platform trae');
+  for (const e of fs.readdirSync(base, { withFileTypes: true })) {
+    if (!e.isDirectory() || e.name.startsWith('_')) continue;
+    const dir = path.join(base, e.name);
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'));
+    // Trae 形态：zip 根即插件根，不加外层目录
+    emit(path.join(base, `${pkg.name}-${pkg.version}.zip`), collect(dir, ''));
+  }
 }
 
 function zipWorkbuddy() {

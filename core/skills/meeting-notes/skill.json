@@ -1,0 +1,32 @@
+{
+  "id": "meeting-notes",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "会议纪要与待办分派",
+  "summary": "把录音转写或速记整理成三层结构纪要（发言归属、编号决议、六要素行动项），并出全文/摘要/行动三个分发版本",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "会议纪要与待办分派",
+        "en": "Meeting Notes & Action Items"
+      },
+      "display_description": {
+        "zh": "把会议原始材料整理成三层结构纪要：事实层保留发言归属与异议、决议层每条编号并标注依据与生效范围、行动项层用六要素（做什么/谁/何时/依赖/验收/优先级）锁定责任人；另出全文版、摘要版、行动版三种分发版本，未决议题与风险单列。不编造发言、不把提议当决议、不代替决策。",
+        "en": "Turns raw meeting material into a three-layer record: attributed discussion (with dissent preserved), numbered decisions with basis and scope, and six-field action items. Produces full, executive-summary and per-owner versions, keeps open issues and risks separate, and never invents statements or turns a proposal into a decision."
+      },
+      "description": "用户要整理会议纪要、会议记录、录音转写、周会/复盘会/客户会记录，或要分派待办、确认决议与责任人时使用；输出三层纪要（发言归属/编号决议/六要素行动项）与三版分发稿，不编造发言、不把提议当决议。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

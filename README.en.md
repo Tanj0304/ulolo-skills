@@ -37,13 +37,13 @@ Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** =
 | Social matrix | `mzg-account-matrix` | Account & environment management: provisioning, posting windows, personas, frequent places, proxy pool (read-only) | Yes (write) | planned |
 | Data & reporting | `daily-report` | Daily / weekly business report: sign-ups, publishing, to-dos, rankings → structured report + one recommendation | Yes (read) | planned |
 | Data & reporting | `data-reconcile` | Reconciliation and triage: orders / refunds / publish failures by symptom → diagnostic path | Yes (read) | planned |
-| General office | `meeting-notes` | Meeting notes and action assignment (speaker attribution, decisions, action items) | No | planned |
-| General office | `doc-builder` | Structured writing for SOPs, proposals, external documents | No | planned |
-| General office | `sheet-analyst` | Spreadsheet cleanup, metric alignment, anomaly location, summary conclusions | No | planned |
-| General office | `deck-builder` | Proposal / retrospective deck outline and per-slide copy | No | planned |
-| General office | `email-composer` | Business email / notice / follow-up with tone levels | No | planned |
+| General office | `meeting-notes` | Three-layer minutes (attributed discussion / numbered decisions / six-field actions) plus full, summary and per-owner versions | No | ready |
+| General office | `doc-builder` | Four-part documents (problem, judgment, action, acceptance), SOP and external-letter skeletons, language discipline and checklist | No | ready |
+| General office | `sheet-analyst` | Definitions first → eight health checks → reconcile meanings → four-step anomaly isolation → conclusion/evidence/action report | No | ready |
+| General office | `deck-builder` | One-line thesis, storyline, page budget, per-slide cards (conclusion title, three points, evidence, script) | No | ready |
+| General office | `email-composer` | Five registers, subject-states-the-ask skeleton, four-stage follow-up, notice templates, pre-send check | No | ready |
 
-> Skills marked "planned" are never shipped as empty shells.
+> Skills marked "planned" are never shipped as empty shells. Currently **9 ready / 7 planned**; the five general-office skills need no connector — clone and use.
 
 ---
 
@@ -68,7 +68,14 @@ node build/build.mjs --platform trae
 node build/zip.mjs --platform trae
 ```
 
-Output: `dist/trae/ulolo-outdoor-ops-<version>.zip`. The zip root *is* the plugin root (`package.json`, `.trae-plugin/plugin.json`, `.mcp.json`, `assets/`, `skills/`). Import it into Trae's plugin directory, or configure the connector manually with `connectors/ulolo-mzg/mcp.template.json`.
+Output: two packages in `dist/trae/`, where the zip root *is* the plugin root (`package.json`, `.trae-plugin/plugin.json`, `assets/`, `skills/`):
+
+| Package | Contents | Connector |
+|---|---|---|
+| `ulolo-outdoor-ops-<version>.zip` | Four outdoor-ops skills (activity posts, team building, daily SOPs, publishing SOP) | Required |
+| `ulolo-office-kit-<version>.zip` | Five office skills (minutes, docs, spreadsheets, decks, email) | Not needed |
+
+Import into Trae's plugin directory; for the connector you may also configure it manually with `connectors/ulolo-mzg/mcp.template.json`.
 
 ### 3. WorkBuddy
 
@@ -77,11 +84,11 @@ node build/build.mjs --platform workbuddy
 node build/zip.mjs --platform workbuddy
 ```
 
-Six zips land in `dist/workbuddy/`, each with a single top-level folder named after the asset — submit them one by one:
+Eleven zips land in `dist/workbuddy/` (9 skills + connector + expert), each with a single top-level folder named after the asset — submit them one by one:
 
 | zip | Contents |
 |---|---|
-| `mzg-publish-sop.zip` and 3 siblings | One skill (`SKILL.md` + templates) |
+| `mzg-publish-sop.zip` and 8 siblings | One skill (`SKILL.md` + templates) |
 | `ulolo-mzg-connector.zip` | Connector (`connector-meta.json`, `token-schema.json`, `mcp.json`, icon, bundled skill) |
 | `outdoor-activity-expert.zip` | Expert (`.codebuddy-plugin/plugin.json`, persona, avatar, bundled skills) |
 

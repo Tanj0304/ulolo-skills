@@ -1,0 +1,32 @@
+{
+  "id": "email-composer",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "商务邮件与催办",
+  "summary": "商务邮件、群通知、正式函与催办：五级语气、主题即结论的邮件骨架、四阶催办节奏、发送前八条检查",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "商务邮件与催办",
+        "en": "Business Email & Follow-up"
+      },
+      "display_description": {
+        "zh": "写商务邮件、群通知、正式函与催办消息：按对象与场合分五级语气（协作/汇报/对外/升级/正式），邮件用「主题即结论 + 首段三句 + 编号要点 + 明确行动与时限 + 落款」骨架，催办按时间分四阶（提醒、明确影响、抄送升级、说明后果），通知类用一句话结论开头；附中英双语对外要点与发送前八条检查。不承诺未授权事项、不情绪化、不在消息里写口令与隐私数据。",
+        "en": "Writes business email, group notices, formal letters and follow-ups: five registers by audience and occasion, a skeleton where the subject states the ask, a four-stage escalation path for chasing, one-line notification templates, bilingual notes and an eight-point pre-send check."
+      },
+      "description": "用户要写邮件、回邮件、催办、发通知、写正式函或调整商务措辞时使用；给主题公式与四阶催办节奏，附发送前检查，不承诺未授权事项、不情绪化。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

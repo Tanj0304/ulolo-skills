@@ -1,0 +1,65 @@
+{
+  "id": "ulolo-office-kit",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "description": "General office toolkit for any team: meeting minutes with attributed discussion, numbered decisions and six-field action items; structured documents and SOPs; spreadsheet cleanup with anomaly isolation; deck outlines with per-slide copy; business email and four-stage follow-up. No connector, no credentials - pure method applied to the files and context you already have.",
+  "i18n": {
+    "display_name": {
+      "en": "Ulolo Office Kit",
+      "zh-cn": "优啰办公通用"
+    },
+    "description": {
+      "en": "Meeting minutes, structured docs and SOPs, spreadsheet analysis, deck outlines and business email - no connector required",
+      "zh-cn": "会议纪要、结构化文档与 SOP、表格分析与异常定位、演示大纲与逐页文案、商务邮件与催办——不需要连接器"
+    }
+  },
+  "author": {
+    "name": "ulolo",
+    "url": "https://www.youluo.live"
+  },
+  "homepage": "https://www.youluo.live",
+  "keywords": [
+    "office",
+    "meeting-notes",
+    "sop",
+    "document",
+    "spreadsheet",
+    "analysis",
+    "deck",
+    "email",
+    "productivity"
+  ],
+  "interface": {
+    "displayName": "优啰办公通用",
+    "shortDescription": "会议纪要、文档与 SOP、表格分析、演示大纲、商务邮件五件套，开箱即用",
+    "longDescription": "面向任何团队的日常办公工具箱，五件套覆盖「会开会—写文档—看数据—做汇报—发消息」这条主线：把录音转写整理成三层结构纪要并锁定六要素行动项；按文种套四段式或专用骨架写出可评审的文档与 SOP；先定口径再做八项体检并定位到可派活的最小单元；把想法整理成一句话主张加逐页文案的演示大纲；按对象与场合分五级语气写邮件、通知与四阶催办。全部为纯方法论技能，不依赖连接器、不读取任何外部账号数据。",
+    "developerName": "ulolo",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Interactive"
+    ],
+    "websiteURL": "https://www.youluo.live",
+    "privacyPolicyURL": "https://www.youluo.live/legal/privacy.html",
+    "termsOfServiceURL": "https://www.youluo.live/legal/terms.html",
+    "defaultPrompt": [
+      "这是周会录音转写，帮我整理成纪要：谁说了什么、定了什么、谁在什么时候做什么",
+      "把这些聊天记录整理成一份能给老板评审的方案，要能看出怎么落地、怎么验收",
+      "这张报名明细表帮我体检一下，再看上周为什么掉了 18%",
+      "帮我写一封催办邮件，把影响说清楚但别把关系搞僵"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/app-icon.svg",
+    "logo": "./assets/app-icon.svg",
+    "screenshots": []
+  },
+  "skills": [
+    "meeting-notes",
+    "doc-builder",
+    "sheet-analyst",
+    "deck-builder",
+    "email-composer"
+  ],
+  "connector": null,
+  "note": "无连接器：纯方法论技能，不读写任何外部账号数据。图标沿用品牌同源 app-icon.svg。"
+}
