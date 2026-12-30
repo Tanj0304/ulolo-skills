@@ -14,7 +14,7 @@
     "zh": "给所有人策划活动与团建：方案对比、流程表、破冰游戏、预算与安全预案，也能写中英双语活动帖。",
     "en": "Team building and activity planning for everyone: option comparison, agenda, icebreakers, budget and safety plan, plus bilingual activity posts."
   },
-  "avatar": "avatars/expert.png",
+  "avatar": "assets/icon.png",
   "avatar_spec": {
     "width": 512,
     "height": 512,
@@ -58,7 +58,7 @@
     "outdoor-post-builder",
     "ulolo-team-building-planner"
   ],
-  "note": "bundled_skills 只声明依赖，构建时从 core/skills 复制最新版本装配，不在本目录保留副本，避免两处维护漂移。",
+  "note": "图标只有 assets/icon.png 一份；references 里 from 指仓内既有文件（构建时复制并改名，不留副本），file 指专家自有文件；platform_files 是平台特化的技能正文形态。bundled_skills 只声明依赖，构建时从 core/skills 装配。",
   "platform_meta": {
     "doubao": {
       "display_name": {
@@ -75,5 +75,17 @@
       "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
       "is_minor_included": "false"
     }
+  },
+  "references": [
+    {
+      "from": "skills/outdoor-post-builder/references/template-zh-en.md",
+      "to": "outdoor-post-template.md"
+    },
+    {
+      "file": "references/team-building-planner.md"
+    }
+  ],
+  "platform_files": {
+    "doubao": "platform/doubao/SKILL.md"
   }
 }

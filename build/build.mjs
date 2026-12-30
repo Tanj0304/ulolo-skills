@@ -281,6 +281,70 @@ function buildConnectorPackage(profile, outRoot) {
   return pkgDir;
 }
 
+/** 专家：平台工程（per-entity）或中性目录（其余平台） */
+function buildExpert(profile, outRoot, perEntity) {
+  const expertId = 'ulolo-outdoor-activity-expert';
+  const expertDir = path.join(ROOT, 'core', 'experts', expertId);
+  const manifestPath = path.join(expertDir, 'expert.json');
+  if (!fs.existsSync(manifestPath)) return null;
+  const manifest = JSON.parse(fs.readFileSync(manifestPath, 'utf8'));
+
+  const copyReferences = (skillDir) => {
+    for (const r of manifest.references ?? []) {
+      const dst = path.join(skillDir, 'references');
+      fs.mkdirSync(dst, { recursive: true });
+      if (r.from) {
+        const src = path.join(ROOT, 'core', r.from);
+        if (!fs.existsSync(src)) throw new Error(`专家 references 来源不存在：core/${r.from}`);
+        fs.copyFileSync(src, path.join(dst, r.to ?? path.basename(r.from)));
+      } else if (r.file) {
+        const src = path.join(expertDir, r.file);
+        if (!fs.existsSync(src)) throw new Error(`专家 references 文件不存在：${r.file}`);
+        fs.copyFileSync(src, path.join(dst, path.basename(r.file)));
+      }
+    }
+  };
+
+  if (perEntity) {
+    const meta = manifest.platform_meta?.[profile.platform];
+    if (!meta) throw new Error(`专家缺少 platform_meta.${profile.platform}`);
+    const pkgDir = path.join(outRoot, expertId);
+    writeManifest(profile, pkgDir, { name: expertId, version: manifest.version, meta });
+    writeJSON(path.join(pkgDir, 'project.json'), {
+      publicationType: 'PUBLIC',
+      resourceType: profile.package.kind,
+      resourceId: meta.resource_id,
+    });
+    const iconSrc = path.join(expertDir, manifest.avatar);
+    if (!fs.existsSync(iconSrc)) throw new Error(`专家缺少图标 ${manifest.avatar}`);
+    const iconDst = path.join(pkgDir, profile.package.icon);
+    fs.mkdirSync(path.dirname(iconDst), { recursive: true });
+    fs.copyFileSync(iconSrc, iconDst);
+
+    const skillDir = path.join(pkgDir, profile.package.skillsDir, expertId);
+    fs.mkdirSync(skillDir, { recursive: true });
+    const platformFile = manifest.platform_files?.[profile.platform];
+    const skillSrc = platformFile ? path.join(expertDir, platformFile) : path.join(expertDir, manifest.persona);
+    if (!fs.existsSync(skillSrc)) throw new Error(`专家技能正文不存在：${skillSrc}`);
+    fs.copyFileSync(skillSrc, path.join(skillDir, 'SKILL.md'));
+    copyReferences(skillDir);
+    return pkgDir;
+  }
+
+  const dest = path.join(outRoot, 'experts', expertId);
+  fs.mkdirSync(dest, { recursive: true });
+  fs.copyFileSync(manifestPath, path.join(dest, 'expert.json'));
+  fs.cpSync(path.join(expertDir, 'agents'), path.join(dest, 'agents'), { recursive: true });
+  fs.mkdirSync(path.join(dest, 'avatars'), { recursive: true });
+  fs.copyFileSync(path.join(expertDir, manifest.avatar), path.join(dest, 'avatars', 'expert.png'));
+  for (const s of manifest.bundled_skills ?? []) {
+    const sSrc = path.join(outRoot, 'skills', s);
+    if (fs.existsSync(sSrc)) fs.cpSync(sSrc, path.join(dest, 'skills', s), { recursive: true });
+    else console.log(`  ! 专家依赖的技能 ${s} 未产出，跳过装配`);
+  }
+  return dest;
+}
+
 function main() {
   const args = parseArgs(process.argv.slice(2));
   const profiles = loadProfiles();
@@ -321,24 +385,16 @@ function main() {
         console.log(`  ✗ 连接器：${e.message}`);
       }
     }
-    // 专家装配（bundled_skills 从 core/skills 复制，不保留副本）
-    const expertDir = path.join(ROOT, 'core', 'experts', 'ulolo-outdoor-activity-expert');
-    if (fs.existsSync(path.join(expertDir, 'expert.json'))) {
-      const dest = path.join(outRoot, 'experts', 'ulolo-outdoor-activity-expert');
-      fs.mkdirSync(dest, { recursive: true });
-      fs.copyFileSync(path.join(expertDir, 'expert.json'), path.join(dest, 'expert.json'));
-      fs.cpSync(path.join(expertDir, 'agents'), path.join(dest, 'agents'), { recursive: true });
-      fs.cpSync(path.join(expertDir, 'avatars'), path.join(dest, 'avatars'), { recursive: true });
-      const manifest = JSON.parse(fs.readFileSync(path.join(expertDir, 'expert.json'), 'utf8'));
-      for (const s of manifest.bundled_skills ?? []) {
-        const sSrc = perEntity
-          ? path.join(outRoot, s, profile.package.skillsDir, s)
-          : path.join(outRoot, 'skills', s);
-        const sDst = path.join(dest, 'skills', s);
-        if (fs.existsSync(sSrc)) fs.cpSync(sSrc, sDst, { recursive: true });
-        else console.log(`  ! 专家依赖的技能 ${s} 未产出，跳过装配`);
+    // 专家装配
+    try {
+      const expertOut = buildExpert(profile, outRoot, perEntity);
+      if (expertOut) {
+        const rel = path.relative(outRoot, expertOut);
+        console.log(`  ✓ 专家 ulolo-outdoor-activity-expert（${perEntity ? '平台工程' : '中性目录'}：${rel}）`);
       }
-      console.log(`  ✓ 专家 ulolo-outdoor-activity-expert（装配 ${(manifest.bundled_skills ?? []).length} 个技能）`);
+    } catch (e) {
+      failures += 1;
+      console.log(`  ✗ 专家：${e.message}`);
     }
   }
   console.log(failures ? `\n构建失败 ${failures} 项` : '\n构建完成');
