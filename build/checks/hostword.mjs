@@ -42,14 +42,19 @@ export function check() {
   for (const file of files) {
     const rel = path.relative(ROOT, file);
     const lowerRel = rel.toLowerCase();
-    for (const w of HOST_WORDS) {
-      if (lowerRel.includes(w.toLowerCase())) {
-        errors.push(`${rel} 路径含宿主字面量「${w}」— 目录名也不得带平台名`);
+    // core/**/platform/<host>/ 是显式平台特化区，与 skill.json 的 platform_meta 同性质，路径允许带平台名
+    const inPlatformZone = /[\\/]platform[\\/]/.test(rel);
+    if (!inPlatformZone) {
+      for (const w of HOST_WORDS) {
+        if (lowerRel.includes(w.toLowerCase())) {
+          errors.push(`${rel} 路径含宿主字面量「${w}」— 目录名也不得带平台名（平台特化文件请放 platform/<host>/ 下）`);
+        }
       }
     }
-    // 正文类文件才查字面量：skill.json 的 platform_descriptions 按平台名建键是显式特化数据，属预期
+    // 正文查字面量：只查 markdown
     if (!file.endsWith('.md')) continue;
-    const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);    lines.forEach((line, i) => {
+    const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
+    lines.forEach((line, i) => {
       for (const w of HOST_WORDS) {
         if (line.includes(w)) {
           errors.push(`${rel}:${i + 1} 出现宿主字面量「${w}」— 改用 {{host.name}} / {{connector.setup_steps}}`);
