@@ -47,8 +47,9 @@ export function check() {
         errors.push(`${rel} 路径含宿主字面量「${w}」— 目录名也不得带平台名`);
       }
     }
-    const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);
-    lines.forEach((line, i) => {
+    // 正文类文件才查字面量：skill.json 的 platform_descriptions 按平台名建键是显式特化数据，属预期
+    if (!file.endsWith('.md')) continue;
+    const lines = fs.readFileSync(file, 'utf8').split(/\r?\n/);    lines.forEach((line, i) => {
       for (const w of HOST_WORDS) {
         if (line.includes(w)) {
           errors.push(`${rel}:${i + 1} 出现宿主字面量「${w}」— 改用 {{host.name}} / {{connector.setup_steps}}`);

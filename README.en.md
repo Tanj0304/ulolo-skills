@@ -53,9 +53,13 @@ Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** =
 
 ```bash
 git clone https://github.com/Tanj0304/ulolo-skills.git
+cd ulolo-skills
+node build/build.mjs --platform generic
 ```
 
-Point your host's skill directory at the folders you need under `core/skills/`. Each folder is self-contained: `SKILL.md` + `skill.json` + `references/`.
+Point your host's skill directory at `dist/generic/skills/`.
+
+> Why build: `core/` is the source. Connector setup steps and credential locations are `{{...}}` placeholders injected per platform — using the source directly would show unrendered placeholders.
 
 ### 2. Trae
 

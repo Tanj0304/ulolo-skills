@@ -8,7 +8,7 @@
     "connector.credential_target": "宿主的凭据设置（环境变量或凭据面板）"
   },
   "frontmatter": {
-    "keep": ["name", "description", "version", "license"],
+    "keep": ["name", "display_name", "description", "version", "license", "examples_zh", "examples_en"],
     "rename": {},
     "drop": [
       "display_name_en",

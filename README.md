@@ -53,9 +53,13 @@
 
 ```bash
 git clone https://github.com/Tanj0304/ulolo-skills.git
+cd ulolo-skills
+node build/build.mjs --platform generic
 ```
 
-把你需要的技能目录（如 `core/skills/outdoor-post-builder`）加入宿主读取技能的路径即可。`core/skills/` 下每个目录都是自足的：`SKILL.md` + `skill.json` + `references/`。
+产物在 `dist/generic/skills/`，把它加入宿主读取技能的路径即可。
+
+> 为什么要构建：`core/` 是源稿，里面的连接器接入方式、凭据位置用 `{{...}}` 占位，由平台词典注入。直接用源稿会看到未渲染的占位符。
 
 ### 方式二：Trae
 
