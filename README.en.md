@@ -3,7 +3,7 @@
 **Turn the day-to-day work of running outdoor activities and multi-platform content ops into skills your AI assistant can actually follow.**
 
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
-[![Skills](https://img.shields.io/badge/skills-16%20%C2%B7%204%20ready%20%C2%B7%2012%20planned-lightgrey.svg)](#skill-matrix)
+[![Skills](https://img.shields.io/badge/skills-16%20ready-brightgreen.svg)](#skill-matrix)
 [![Connector](https://img.shields.io/badge/connector-ulolo--mzg%201.11.0-green.svg)](connectors/ulolo-mzg/README.md)
 
 ---
@@ -22,7 +22,7 @@ These skills encode **the order, the boundaries, and the house rules** into an S
 
 ## Skill matrix
 
-Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** = designed, not yet implemented.
+Status: **ready** = usable as-is in `core/skills/`, currently version 2.0.0. All 16 are implemented — no design drafts, no empty shells.
 
 | Domain | Skill | What it does | Needs connector | Status |
 |---|---|---|---|---|
@@ -44,6 +44,42 @@ Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** =
 | General office | `email-composer` | Five registers, subject-states-the-ask skeleton, four-stage follow-up, notice templates, pre-send check | No | ready |
 
 > All 16 skills are **ready** — no empty shells. The five general-office skills, multi-channel copy, poster briefs and team building need no connector; the rest take effect once the Ulolo connector is attached, and every write defaults to preview and only lands after explicit confirmation.
+
+---
+
+## What it actually delivers
+
+Not text you have to rework — a structured conclusion. Two cases:
+
+**Someone wants a refund** → `outdoor-customer-service`
+
+The decision table comes first (whose fault × how far along the trip is), then the wording:
+
+| Situation | Verdict | Why |
+|---|---|---|
+| Cancelled because the group didn't form | Full refund, offer a reschedule first | No service delivered, no basis to keep the money |
+| Officially cancelled for severe weather | Full refund or free reschedule | Not attributable to the customer |
+| Customer's own reason, before the posted deadline | Refund per the posted rules, reschedule preferred | Rules were published |
+| Customer's own reason, last minute | Deduct per the rules, name the incurred cost | Coach, guide and tickets are already paid |
+| Complaint after the trip | Don't adjudicate on the spot — escalate | Needs fact-finding |
+
+Replies follow four parts: acknowledge (name the concrete thing, not "we understand how you feel") → facts (only what was verified) → options (two, never one) → next step (time + owner + channel). **A refund amount is never promised on the spot** — the connector has no refund-approval tool, so the skill owns the judgment and the wording, and approval stays manual. That is a deliberate boundary, not a gap.
+
+**Today's report** → `daily-report`
+
+Seven fixed sections: one-line conclusion / key numbers / anomalies / publishing status / today's to-dos / tomorrow's focus / data gaps. Every number carries its definition — "32 sign-ups (29 after dedup, 3 duplicates)" rather than "32 sign-ups"; anything the API didn't return goes into data gaps, never estimated.
+
+---
+
+## Why only 16
+
+Not for lack of ideas — deliberately restrained. One test: **can this skill finish a job with nobody watching, and be verified once it's done?**
+
+Cut on that basis: a generic "copywriting assistant" (quality isn't verifiable), generic "data analysis" (definitions are business-specific; generalizing produces platitudes), "travel guides" (boundless).
+
+The 16 that stayed share three traits: each maps to a daily task with a clear start, a clear end and acceptance criteria; that task genuinely happens in our own shop every day; and the output is **something you can hand off**, not a to-do list.
+
+The same test explains why only three are write-capable: writing wrong costs more than not writing. Every write defaults to preview, only lands after explicit confirmation, records a rollback batch id when batched, and is re-read with a read-only tool afterwards — a 200 from the write endpoint is never treated as proof.
 
 ---
 
@@ -165,4 +201,6 @@ Minimal steps for adding a skill, field conventions, and gate requirements are i
 node build/check.mjs
 ```
 
-All four gates (redaction / host-word isolation / placeholder integrity / frontmatter-manifest consistency) must pass.
+Four baseline gates (redaction / host-word isolation / placeholder integrity / frontmatter-manifest consistency) plus a fifth, **G5 capability reconciliation** — every tool a skill claims must be a real tool registered by the connector, with the correct read/write classification.
+
+G5 earns its place: on its first run it caught 10 real defects — two skills that silently called tools they never declared, and eight places where a read-only tool was declared as a write tool. None of that is visible in plain text review; it only surfaces when you compare against truth generated from the connector source.
