@@ -1,0 +1,41 @@
+{
+  "platform": "workbuddy",
+  "displayName": "WorkBuddy",
+  "output": "dist/workbuddy",
+  "dictionary": {
+    "host.name": "WorkBuddy",
+    "connector.setup_steps": "- 在连接器/插件市场（或连接器管理 → 添加连接器）搜索「媒掌柜发布助手」或包标识 `ulolo-mzg-connector`。\n- 找到后点击安装/启用，认证方式选「用户自填凭证（token）」，凭证填本店**商户级 API Key**。\n- 市场检索不到时按 MCP 标准在宿主的 MCP 配置里手动加入 streamableHttp 条目（模板见 `connectors/ulolo-mzg/mcp.template.json`）。\n- 安装完成后**新建会话或重载连接器**，让工具清单刷新。",
+    "connector.credential_target": "连接器配置项的凭证字段（token）"
+  },
+  "frontmatter": {
+    "keep": [
+      "name",
+      "display_name",
+      "description",
+      "description_zh",
+      "description_en",
+      "examples_zh",
+      "examples_en",
+      "version",
+      "author"
+    ],
+    "rename": {},
+    "drop": ["license", "requires_connector"],
+    "limits": {
+      "display_name": 64,
+      "description": 2000
+    },
+    "required": ["name", "display_name", "description", "description_zh", "version", "author"],
+    "appendSections": []
+  },
+  "package": {
+    "kind": "skill-zip",
+    "layout": "flat",
+    "iconSpec": { "width": 512, "height": 512, "format": "png", "maxBytes": 500000 },
+    "expertPackage": {
+      "manifest": "plugin.json",
+      "agentsDir": "agents",
+      "avatarsDir": "avatars"
+    }
+  }
+}

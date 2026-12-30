@@ -1,0 +1,32 @@
+name: gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  static-gates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: 静态门禁（脱敏 / 宿主词隔离 / 占位符 / manifest）
+        run: node build/check.mjs
+
+      - name: 产物不入库检查
+        run: |
+          if git ls-files | grep -qE '^dist/'; then
+            echo "::error::dist/ 是构建产物，不得提交进仓库"
+            exit 1
+          fi
+
+      - name: 许可与声明文件齐全
+        run: |
+          for f in LICENSE NOTICE README.md README.en.md CONTRIBUTING.md SECURITY.md; do
+            test -f "$f" || { echo "::error::缺少 $f"; exit 1; }
+          done

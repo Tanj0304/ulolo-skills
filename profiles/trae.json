@@ -1,0 +1,35 @@
+{
+  "platform": "trae",
+  "displayName": "Trae",
+  "output": "dist/trae",
+  "dictionary": {
+    "host.name": "Trae",
+    "connector.setup_steps": "- 打开 MCP 设置（`mcp.json`），加入或确认存在连接器条目（模板见 `connectors/ulolo-mzg/mcp.template.json`，传输方式 `streamableHttp`）。\n- 在该宿主的 MCP 环境变量中配置本店**商户级 API Key**，保存配置；**不在对话里回显明文**。\n- 重载 MCP 配置并**新建会话**（旧会话不会刷新工具清单）。",
+    "connector.credential_target": "MCP 环境变量 `MZG_API_KEY`（或宿主等价的凭据项）"
+  },
+  "frontmatter": {
+    "keep": [
+      "name",
+      "display_name",
+      "description",
+      "description_zh",
+      "version",
+      "author"
+    ],
+    "rename": {},
+    "drop": ["description_en", "examples_zh", "examples_en", "license", "requires_connector"],
+    "limits": {},
+    "required": ["name", "description", "version"],
+    "appendSections": []
+  },
+  "package": {
+    "kind": "trae-plugin",
+    "layout": "plugin",
+    "manifest": ".trae-plugin/plugin.json",
+    "packageJson": "package.json",
+    "mcp": ".mcp.json",
+    "skillsDir": "skills",
+    "icon": "assets/app-icon.svg",
+    "iconSpec": { "format": "svg", "minSize": 64 }
+  }
+}

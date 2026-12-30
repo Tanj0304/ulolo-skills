@@ -1,0 +1,31 @@
+{
+  "platform": "generic",
+  "displayName": "通用（MCP 标准）",
+  "output": "dist/generic",
+  "dictionary": {
+    "host.name": "你的 AI 助手",
+    "connector.setup_steps": "- 按 MCP 标准把连接器加入宿主的 MCP 配置（模板见 `connectors/ulolo-mzg/mcp.template.json`）。\n- 在宿主的环境变量或凭据设置里填入本店**商户级 API Key**。\n- 重载 MCP 配置并**新建会话**，让工具清单刷新。",
+    "connector.credential_target": "宿主的凭据设置（环境变量或凭据面板）"
+  },
+  "frontmatter": {
+    "keep": ["name", "description", "version", "license"],
+    "rename": {},
+    "drop": [
+      "display_name_en",
+      "description_zh",
+      "description_en",
+      "examples_zh",
+      "examples_en",
+      "author",
+      "requires_connector"
+    ],
+    "limits": {},
+    "required": ["name", "description"],
+    "appendSections": []
+  },
+  "package": {
+    "kind": "bare-skill",
+    "layout": "directory",
+    "note": "纯目录形态：任意能读 SKILL.md 的宿主（含 Cursor / Claude 等）可直接指到 core/skills，无需构建"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "ulolo-outdoor-activity-expert",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": {
+    "zh": "优啰活动策划专家",
+    "en": "Ulolo Activity Planner"
+  },
+  "profession": {
+    "zh": "活动策划与团建专家",
+    "en": "Activity & Team Building Planning Specialist"
+  },
+  "description": {
+    "zh": "给所有人策划活动与团建：方案对比、流程表、破冰游戏、预算与安全预案，也能写中英双语活动帖。",
+    "en": "Team building and activity planning for everyone: option comparison, agenda, icebreakers, budget and safety plan, plus bilingual activity posts."
+  },
+  "avatar": "avatars/expert.png",
+  "avatar_spec": {
+    "width": 512,
+    "height": 512,
+    "format": "png"
+  },
+  "category": "content-creative",
+  "tags": [
+    { "zh": "团建活动策划", "en": "Team Building Planning" },
+    { "zh": "活动流程与预算", "en": "Agenda & Budget" },
+    { "zh": "中英双语活动文案", "en": "Bilingual Event Copy" }
+  ],
+  "default_init_prompt": {
+    "zh": "我们部门想办一场一天的团建，30 人左右、户外为主，帮我出几套方案、流程表和预算。",
+    "en": "Our team wants a one-day outdoor team building day for about 30 people — give me a few options, an agenda and a budget."
+  },
+  "quick_prompts": [
+    {
+      "zh": "我们部门想办一场一天的团建，30 人左右、户外为主，帮我出几套方案、流程表和预算。",
+      "en": "Our team wants a one-day outdoor team building day for about 30 people — give me a few options, an agenda and a budget."
+    },
+    {
+      "zh": "帮我设计整天的破冰分组游戏和流程时间表，再给一份物料清单与雨天备案。",
+      "en": "Design the icebreakers, grouping games and full agenda, plus a materials list and a rain backup plan."
+    },
+    {
+      "zh": "把这份团建方案或户外线路整理成中英双语活动帖和报名短文案。",
+      "en": "Turn this team building plan or outdoor route into a bilingual activity post and signup blurbs."
+    }
+  ],
+  "persona": "agents/ulolo-outdoor-activity-expert.md",
+  "bundled_skills": [
+    "outdoor-post-builder",
+    "ulolo-team-building-planner"
+  ],
+  "note": "bundled_skills 只声明依赖，构建时从 core/skills 复制最新版本装配，不在本目录保留副本，避免两处维护漂移。"
+}

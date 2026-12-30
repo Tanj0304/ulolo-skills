@@ -1,0 +1,23 @@
+# 构建产物不入库
+dist/
+build/*.local.*
+
+# 依赖
+node_modules/
+
+# 编辑器与系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 日志与临时
+*.log
+.tmp/
+*.tmp
+
+# 本地覆写（不得提交）
+profiles/*.local.json
+.env
+.env.*

@@ -1,0 +1,60 @@
+{
+  "platform": "doubao",
+  "displayName": "豆包",
+  "output": "dist/doubao",
+  "dictionary": {
+    "host.name": "豆包",
+    "connector.setup_steps": "- 本插件随包内置「媒掌柜发布助手」MCP 服务（服务键 `ulolo-mzg`），`mzg_*` 工具由该服务提供，**无需另找插件安装**。\n- 首次调用提示未授权或缺凭据 → 宿主会弹出连接授权卡，在卡内填写本店**商户级 API Key**（`X-API-Key`）后重新调用。\n- 插件已安装但未启用 → 引导用户在插件管理入口启用该插件，并**新建会话**让工具清单刷新。",
+    "connector.credential_target": "连接授权卡的 API Key 输入框（`X-API-Key`）"
+  },
+  "frontmatter": {
+    "keep": ["name", "description"],
+    "rename": {
+      "display_name": "metadata.display_name",
+      "description_zh": "metadata.display_description"
+    },
+    "drop": [
+      "display_name_en",
+      "description_en",
+      "examples_zh",
+      "examples_en",
+      "version",
+      "author",
+      "license",
+      "requires_connector"
+    ],
+    "limits": {
+      "description": 300,
+      "metadata.display_description": 1024
+    },
+    "required": ["name", "description", "metadata.display_name", "metadata.display_description"],
+    "appendSections": [
+      "## 执行边界",
+      "",
+      "- 缺少必需文件或路径不存在时，告知用户并请其补充。不扫描 `~/Downloads`、`~/Desktop` 等目录，不跨设备查找。",
+      "- 缺少必需参数（日期、人数、城市、平台、账号、活动 ID 等）时先问用户，不按定位或历史信息猜测。",
+      "- 连接器或 MCP 未授权、缺凭据时，引导用户授权或配置。不改用本机命令行，不误报「工具未上线」。",
+      ""
+    ]
+  },
+  "package": {
+    "kind": "plugin",
+    "manifest": "plugin.json",
+    "skillsDir": "skills",
+    "icon": "com.doubao/assets/icon.png",
+    "iconSpec": { "width": 512, "height": 512, "format": "png" },
+    "connector": {
+      "mcpJson": "mcp.json",
+      "authDir": "com.doubao/auth",
+      "serverKey": "ulolo-mzg",
+      "transport": "streamable-http",
+      "url": "https://mcp.youluo.live/mcp/ulolo-mzg",
+      "credentialHeader": "X-API-Key",
+      "credentialField": "apiKey"
+    },
+    "compliance": {
+      "privacyPolicyUrl": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "isMinorIncluded": false
+    }
+  }
+}

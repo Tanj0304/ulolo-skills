@@ -1,0 +1,71 @@
+{
+  "id": "mzg-publish-sop",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "媒掌柜矩阵管理",
+  "summary": "小红书/抖音/快手/视频号/微博 多平台内容发布全流程 SOP：账号、素材、校验、查重、试运行、确认发布、回查",
+  "requires": {
+    "connector": {
+      "id": "ulolo-mzg",
+      "minVersion": "1.11.0"
+    },
+    "tools": {
+      "read": [
+        "mzg_account_groups",
+        "mzg_accounts",
+        "mzg_audio_selectable",
+        "mzg_channel_status",
+        "mzg_check_similarity",
+        "mzg_dry_run",
+        "mzg_hosts",
+        "mzg_material_folders",
+        "mzg_materials",
+        "mzg_open",
+        "mzg_outdoor_activity_detail",
+        "mzg_outdoor_activity_list",
+        "mzg_outdoor_audit",
+        "mzg_outdoor_popular_activities",
+        "mzg_outdoor_signup_export",
+        "mzg_outdoor_today_todos",
+        "mzg_ping",
+        "mzg_provision_batches",
+        "mzg_provision_detail",
+        "mzg_proxies",
+        "mzg_render_preview",
+        "mzg_render_task",
+        "mzg_render_templates",
+        "mzg_schema_fields",
+        "mzg_task_status",
+        "mzg_whoami"
+      ],
+      "write": [
+        "mzg_account_update",
+        "mzg_material_folder_create",
+        "mzg_material_folder_delete",
+        "mzg_material_folder_update",
+        "mzg_outdoor_cover_process",
+        "mzg_outdoor_early_bird_rollback",
+        "mzg_outdoor_early_bird_set",
+        "mzg_outdoor_group_form",
+        "mzg_outdoor_group_virtual_signup_rollback",
+        "mzg_outdoor_group_virtual_signup_set",
+        "mzg_outdoor_material_process",
+        "mzg_provision_create",
+        "mzg_publish",
+        "mzg_publish_records",
+        "mzg_publish_task_stats",
+        "mzg_publish_tasks",
+        "mzg_render_task_create",
+        "mzg_task_cancel",
+        "mzg_task_retry",
+        "mzg_upload",
+        "mzg_validate_publish"
+      ]
+    },
+    "permissions": [
+      "merchant:mzg:open"
+    ]
+  },
+  "entry": "SKILL.md",
+  "references": []
+}

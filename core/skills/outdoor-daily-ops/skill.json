@@ -1,0 +1,62 @@
+{
+  "id": "outdoor-daily-ops",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "户外日常运营",
+  "summary": "户外门店日常运营总入口：团期巡检、今日报名、待办聚合、排行榜、脱敏导出、封面与素材、早鸟价、虚拟报名、成团",
+  "requires": {
+    "connector": {
+      "id": "ulolo-mzg",
+      "minVersion": "1.11.0"
+    },
+    "tools": {
+      "read": [
+        "mzg_accounts",
+        "mzg_audio_selectable",
+        "mzg_check_similarity",
+        "mzg_dry_run",
+        "mzg_material_folders",
+        "mzg_materials",
+        "mzg_open",
+        "mzg_outdoor_activity_detail",
+        "mzg_outdoor_activity_list",
+        "mzg_outdoor_audit",
+        "mzg_outdoor_popular_activities",
+        "mzg_outdoor_signup_export",
+        "mzg_outdoor_today_todos",
+        "mzg_ping",
+        "mzg_provision_batches",
+        "mzg_provision_detail",
+        "mzg_proxies",
+        "mzg_render_preview",
+        "mzg_render_task",
+        "mzg_render_templates",
+        "mzg_schema_fields",
+        "mzg_task_status",
+        "mzg_whoami"
+      ],
+      "write": [
+        "mzg_account_update",
+        "mzg_outdoor_cover_process",
+        "mzg_outdoor_early_bird_rollback",
+        "mzg_outdoor_early_bird_set",
+        "mzg_outdoor_group_form",
+        "mzg_outdoor_group_virtual_signup_rollback",
+        "mzg_outdoor_group_virtual_signup_set",
+        "mzg_outdoor_material_process",
+        "mzg_provision_create",
+        "mzg_publish",
+        "mzg_publish_records",
+        "mzg_publish_task_stats",
+        "mzg_publish_tasks",
+        "mzg_render_task_create",
+        "mzg_validate_publish"
+      ]
+    },
+    "permissions": [
+      "merchant:mzg:open"
+    ]
+  },
+  "entry": "SKILL.md",
+  "references": []
+}

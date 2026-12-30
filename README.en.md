@@ -1,0 +1,130 @@
+# ulolo-skills
+
+**Turn the day-to-day work of running outdoor activities and multi-platform content ops into skills your AI assistant can actually follow.**
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Skills](https://img.shields.io/badge/skills-16%20%C2%B7%204%20ready%20%C2%B7%2012%20planned-lightgrey.svg)](#skill-matrix)
+[![Connector](https://img.shields.io/badge/connector-ulolo--mzg%201.11.0-green.svg)](connectors/ulolo-mzg/README.md)
+
+---
+
+## What this solves
+
+If you run an outdoor club, sell activity sign-ups, plan team-building days, or manage several social accounts alone, you keep hitting the same three walls:
+
+1. **The same task is done repeatedly, but never the same way.** Writing a trip post, posting to Xiaohongshu, answering pricing questions, exporting the day's sign-ups — each has an invisible set of house rules. They live in someone's head, and quality drops the moment that person is away.
+2. **AI writes well, but it doesn't know your rules.** It doesn't know your refund policy can't be improvised, that sign-up lists must not carry phone numbers, that publishing requires validation and a similarity check first. A general assistant gives you an answer that merely *looks* usable.
+3. **The tools exist, but they don't chain.** Accounts, materials, validation, publishing, and result checks are five separate moves that a human has to sequence by memory.
+
+These skills encode **the order, the boundaries, and the house rules** into an SOP an assistant can execute — so it finishes one whole job inside your rules, instead of handing you text you still have to rework.
+
+---
+
+## Skill matrix
+
+Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** = designed, not yet implemented.
+
+| Domain | Skill | What it does | Needs connector | Status |
+|---|---|---|---|---|
+| Content | `outdoor-post-builder` | Scattered route notes → 11-section bilingual activity post + itinerary/cost/sign-up copy + multi-platform blurbs | No | ready |
+| Content | `social-copy-multi` | One draft re-cut for Xiaohongshu / Douyin / Shipinhao / Moments / WeChat article, respecting per-platform limits | No | planned |
+| Content | `poster-brief` | Poster / cover brief: size, key visual, text hierarchy spec | Yes (render) | planned |
+| Customer & orders | `outdoor-daily-ops` | Shop daily-ops entry point: group-date audit, today's sign-ups, to-do rollup, export, covers & materials, early-bird pricing, virtual sign-up counts, group confirmation | Yes | ready |
+| Customer & orders | `outdoor-customer-service` | Inquiry / refund / review reply scripts wired to today's to-dos | Yes (read) | planned |
+| Product & activity | `ulolo-team-building-planner` | Needs diagnosis → 2–3 option comparison, agenda, icebreakers, budget, safety plan, announcement copy | No | ready |
+| Product & activity | `outdoor-activity-launch` | Create activity → group dates → early bird → three-spec materials → cover → pre-launch checklist | Yes (write) | planned |
+| Social matrix | `mzg-publish-sop` | Full publishing flow: accounts → fields → materials → validate → similarity → dry-run → confirmed publish → result check | Yes | ready |
+| Social matrix | `mzg-account-matrix` | Account & environment management: provisioning, posting windows, personas, frequent places, proxy pool (read-only) | Yes (write) | planned |
+| Data & reporting | `daily-report` | Daily / weekly business report: sign-ups, publishing, to-dos, rankings → structured report + one recommendation | Yes (read) | planned |
+| Data & reporting | `data-reconcile` | Reconciliation and triage: orders / refunds / publish failures by symptom → diagnostic path | Yes (read) | planned |
+| General office | `meeting-notes` | Meeting notes and action assignment (speaker attribution, decisions, action items) | No | planned |
+| General office | `doc-builder` | Structured writing for SOPs, proposals, external documents | No | planned |
+| General office | `sheet-analyst` | Spreadsheet cleanup, metric alignment, anomaly location, summary conclusions | No | planned |
+| General office | `deck-builder` | Proposal / retrospective deck outline and per-slide copy | No | planned |
+| General office | `email-composer` | Business email / notice / follow-up with tone levels | No | planned |
+
+> Skills marked "planned" are never shipped as empty shells.
+
+---
+
+## Quick start
+
+### 1. Any assistant that reads `SKILL.md` (Cursor / Claude / others)
+
+```bash
+git clone https://github.com/Tanj0304/ulolo-skills.git
+```
+
+Point your host's skill directory at the folders you need under `core/skills/`. Each folder is self-contained: `SKILL.md` + `skill.json` + `references/`.
+
+### 2. Trae
+
+Import `dist/trae/ulolo-outdoor-ops-<version>.zip`, or configure the connector manually using `connectors/ulolo-mzg/mcp.template.json`.
+
+### 3. WorkBuddy / Doubao
+
+Search for the plugin in the store. The package declares the bundled connector; the first call shows an authorization card where you paste your merchant-level API key.
+
+---
+
+## Connector `ulolo-mzg`
+
+Every `mzg_*` tool comes from the Media Publisher MCP connector.
+
+- Capabilities and permissions: [`connectors/ulolo-mzg/README.md`](connectors/ulolo-mzg/README.md)
+- All tools with read/write grading: [`connectors/ulolo-mzg/tools.md`](connectors/ulolo-mzg/tools.md)
+- Setup template: [`connectors/ulolo-mzg/mcp.template.json`](connectors/ulolo-mzg/mcp.template.json)
+- Endpoint: `https://mcp.youluo.live/mcp/ulolo-mzg` (streamableHttp)
+
+### Getting a key
+
+Skills are not magic — write operations touch *your* data. Keys are self-issued by the shop admin:
+
+1. Shop console → Settings → API Key → create a **merchant-level** key;
+2. Grant `merchant:mzg:open` (add `merchant:mzg:provision` for environment provisioning);
+3. The plaintext is shown once at creation. Put it in your host's credential settings — **never paste it into a chat**.
+
+Tenant isolation is enforced by the key itself: one key can only touch its own shop's data, and cross-shop access is treated as "not found".
+
+---
+
+## About the project and its boundaries
+
+ulolo (Hubei Youluo Technology Co., Ltd.) builds outdoor-activity and multi-tenant SaaS systems. These skills are the operating rules we use daily, with shop-specific details removed.
+
+**Open sourced:** skill text, SOPs, templates, decision rules; connector tool definitions, permission docs, setup templates; the build and gate scripts that turn one source into per-platform packages.
+
+**Not open sourced:** business backend, database migrations, production configuration; operational skills (release, rollback, SQL execution, server inspection); any real credentials, merchant data, or customer personal information.
+
+In short: **you get the "how", not our machines.** Skills are free to use, modify, and redistribute. The production service and data behind the connector are outside this license — commercial access goes through the normal process.
+
+---
+
+## Contact
+
+- Issues: <https://github.com/Tanj0304/ulolo-skills/issues>
+- Discussions: <https://github.com/Tanj0304/ulolo-skills/discussions>
+- Business / onboarding: `open@youluo.live` (pending final confirmation)
+- Website: <https://www.youluo.live>
+
+Please do not open a public issue for security reports — see [`SECURITY.md`](SECURITY.md).
+
+---
+
+## License and trademark
+
+Code and documentation are licensed under [Apache-2.0](LICENSE), with [NOTICE](NOTICE).
+
+`ulolo`, `优啰户外`, and `媒掌柜` are trademarks of Hubei Youluo Technology Co., Ltd. You may use and modify this repository freely, but **do not imply official endorsement** in derivative distributions.
+
+---
+
+## Contributing
+
+Minimal steps for adding a skill, field conventions, and gate requirements are in [`CONTRIBUTING.md`](CONTRIBUTING.md). Before submitting:
+
+```bash
+node build/check.mjs
+```
+
+All four gates (redaction / host-word isolation / placeholder integrity / frontmatter-manifest consistency) must pass.

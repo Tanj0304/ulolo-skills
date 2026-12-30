@@ -1,0 +1,138 @@
+# ulolo-skills
+
+**把户外活动组织与多平台内容运营的「日常活儿」，变成 AI 助手能照着做的技能。**
+
+[![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE)
+[![Skills](https://img.shields.io/badge/skills-16%20%C2%B7%204%20ready%20%C2%B7%2012%20planned-lightgrey.svg)](#技能矩阵)
+[![Connector](https://img.shields.io/badge/connector-ulolo--mzg%201.11.0-green.svg)](connectors/ulolo-mzg/README.md)
+
+---
+
+## 这套技能解决什么问题
+
+做户外俱乐部、活动报名、团建策划，或者一个人管几个自媒体账号的人，每天卡在三件事上：
+
+1. **同一件事重复做，但每次说法都不一样。** 写活动帖、发小红书、回客户问价、导出当天报名名单——每样都有隐形的固定口径，靠人记、靠人盯，新人接手就掉质量。
+2. **AI 会写漂亮话，但不知道你的规矩。** 它不知道你的退款政策不能乱承诺、不知道报名名单不能带手机号、不知道发布前必须先校验再查重。通用助手给的是"看起来能用"的答案。
+3. **工具很多，串不起来。** 账号、素材、校验、发布、回查是五个动作，人要自己记住顺序。
+
+这套技能干的事：**把「顺序、边界、口径」写成 AI 能执行的 SOP**，让它在你的规矩内把一件完整的事做完——而不是给你一段需要你二次加工的文本。
+
+---
+
+## 技能矩阵
+
+状态口径：**已就绪**＝`core/skills/` 中可直接使用，版本 2.0.0；**规划中**＝设计已完成、尚未落地。
+
+| 域 | 技能 | 做什么 | 依赖连接器 | 状态 |
+|---|---|---|---|---|
+| 内容生产 | `outdoor-post-builder` | 零散线路信息 → 11 章节中英双语活动帖 + 行程费用报名话术 + 多平台短文案 | 否 | 已就绪 |
+| 内容生产 | `social-copy-multi` | 一稿多投改写：小红书 / 抖音 / 视频号 / 朋友圈 / 公众号，按平台字数与合规差异调 | 否 | 规划中 |
+| 内容生产 | `poster-brief` | 海报 / 封面 brief：尺寸、主视觉、文字层级的规格说明 | 是（渲染） | 规划中 |
+| 客户与订单 | `outdoor-daily-ops` | 门店日常运营总入口：团期巡检、今日报名、待办聚合、导出、封面素材、早鸟价、虚拟报名、成团 | 是 | 已就绪 |
+| 客户与订单 | `outdoor-customer-service` | 报名咨询 / 退款 / 评价回复话术，接今日待办与退款待审 | 是（只读） | 规划中 |
+| 商品与活动 | `ulolo-team-building-planner` | 需求诊断 → 2–3 套方案对比、流程表、破冰游戏、预算、安全预案、通知文案 | 否 | 已就绪 |
+| 商品与活动 | `outdoor-activity-launch` | 活动创建 → 团期 → 早鸟 → 三规格素材 → 封面 → 上架自查清单 | 是（写） | 规划中 |
+| 自媒体矩阵 | `mzg-publish-sop` | 发布全流程：账号 → 字段 → 素材 → 校验 → 查重 → 试运行 → 确认发布 → 回查 | 是 | 已就绪 |
+| 自媒体矩阵 | `mzg-account-matrix` | 账号矩阵与环境管理：建场、发布时段、人物画像、常用地点、代理池只读 | 是（写） | 规划中 |
+| 数据与报表 | `daily-report` | 经营日报 / 周报：报名、发布、待办、排行 → 结构化报表 + 一句建议 | 是（只读） | 规划中 |
+| 数据与报表 | `data-reconcile` | 对账与异常分诊：订单 / 退款 / 发布失败按现象给排查路径 | 是（只读） | 规划中 |
+| 通用办公 | `meeting-notes` | 会议纪要与待办分派（发言归属、决议、行动项三层） | 否 | 规划中 |
+| 通用办公 | `doc-builder` | SOP / 方案 / 对外文书的结构化写作 | 否 | 规划中 |
+| 通用办公 | `sheet-analyst` | 表格清洗、口径对齐、异常定位、汇报结论 | 否 | 规划中 |
+| 通用办公 | `deck-builder` | 提案 / 复盘 PPT 大纲与逐页文案 | 否 | 规划中 |
+| 通用办公 | `email-composer` | 商务邮件 / 通知 / 催办，语气分级 | 否 | 规划中 |
+
+> 标「规划中」的技能不会以可用形态出现——本仓不放空壳。
+
+---
+
+## 30 秒上手
+
+### 方式一：任意能读 `SKILL.md` 的助手（Cursor / Claude / 其他）
+
+```bash
+git clone https://github.com/Tanj0304/ulolo-skills.git
+```
+
+把你需要的技能目录（如 `core/skills/outdoor-post-builder`）加入宿主读取技能的路径即可。`core/skills/` 下每个目录都是自足的：`SKILL.md` + `skill.json` + `references/`。
+
+### 方式二：Trae
+
+下载 `dist/trae/ulolo-outdoor-ops-<version>.zip` 导入，或在 MCP 设置里按 `connectors/ulolo-mzg/mcp.template.json` 手动配置连接器。
+
+### 方式三：WorkBuddy / 豆包
+
+在插件商店搜索「优啰户外」或「媒掌柜」。插件包内置连接器声明，首次调用会弹出授权卡，填商户级 API Key 即可。
+
+---
+
+## 连接器 `ulolo-mzg`
+
+技能里带 `mzg_` 前缀的工具，都由「媒掌柜发布助手」MCP 连接器提供。
+
+- **能力与权限清单**：[`connectors/ulolo-mzg/README.md`](connectors/ulolo-mzg/README.md)
+- **全部工具与读写分级**：[`connectors/ulolo-mzg/tools.md`](connectors/ulolo-mzg/tools.md)
+- **接入模板**：[`connectors/ulolo-mzg/mcp.template.json`](connectors/ulolo-mzg/mcp.template.json)
+- **服务地址**：`https://mcp.youluo.live/mcp/ulolo-mzg`（streamableHttp）
+
+### 拿一把 Key
+
+技能不是魔法，写操作必须落到你自己的店铺数据上。Key 由店铺管理员在媒掌柜后台自助签发：
+
+1. 后台「设置 → API Key」新建 **商户级** Key；
+2. 权限勾选 `merchant:mzg:open`（需要建场再加 `merchant:mzg:provision`）；
+3. 明文只在创建时返回一次，填进宿主的凭据设置，**不要贴进对话**。
+
+租户隔离由 Key 本身决定：一把 Key 只能动它所属店铺的数据，跨店一律按「不存在」处理。
+
+---
+
+## 项目介绍与边界
+
+优啰户外（湖北优啰科技有限公司）在做一套户外活动组织与多租户 SaaS 系统。这套技能是我们**日常自己在用**的作业规范，抽掉了门店专属信息后开源。
+
+**开源的范围**：
+
+- ✅ 技能文本、SOP、模板、判定口径
+- ✅ 连接器的工具定义、权限说明、接入模板
+- ✅ 构建与门禁脚本（把一份源稿产出多平台包的整套流程）
+
+**不开源的范围**：
+
+- ❌ 业务后端、数据库迁移、生产配置
+- ❌ 运维类技能（发布、回滚、SQL 执行、服务器巡检）
+- ❌ 任何真实凭据、商户数据、客户个人信息
+
+换句话说：**给你「怎么做」，不给「我们的机器」**。技能可商用、可改、可再分发；连接器所连的生产服务与数据不在本许可的授权范围内，用服务请按正常商业流程接入。
+
+---
+
+## 联系方式
+
+- 问题与建议：GitHub [Issues](https://github.com/Tanj0304/ulolo-skills/issues)
+- 用法交流：GitHub [Discussions](https://github.com/Tanj0304/ulolo-skills/discussions)
+- 商务与接入咨询：`open@youluo.live`（待最终确认后启用）
+- 官网：<https://www.youluo.live>
+
+提安全问题时请不要开公开 Issue，走 [`SECURITY.md`](SECURITY.md)。
+
+---
+
+## 许可与商标
+
+代码与文档均以 [Apache-2.0](LICENSE) 授权，附 [NOTICE](NOTICE)。
+
+`ulolo`、`优啰户外`、`媒掌柜` 是湖北优啰科技有限公司的商标。你可以自由使用和修改本仓内容，但**不要在衍生分发中暗示官方背书或合作关系**。
+
+---
+
+## 参与
+
+新增一个技能的最小步骤、字段约定、门禁要求见 [`CONTRIBUTING.md`](CONTRIBUTING.md)。提交前请本地跑：
+
+```bash
+node build/check.mjs
+```
+
+四项门禁（脱敏 / 宿主词隔离 / 占位符完整性 / frontmatter 与 manifest 一致性）全绿才提 PR。

@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "ulolo-mzg-connector": {
+      "type": "streamableHttp",
+      "url": "https://mcp.youluo.live/mcp/ulolo-mzg",
+      "headers": {
+        "X-API-Key": "${MZG_API_KEY}"
+      },
+      "timeout": 30000
+    }
+  }
+}

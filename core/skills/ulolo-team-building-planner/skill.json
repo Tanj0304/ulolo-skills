@@ -1,0 +1,16 @@
+{
+  "id": "ulolo-team-building-planner",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "团建与活动策划",
+  "summary": "需求诊断到方案落地的通用团建与活动策划：方案对比、流程表、破冰游戏、预算、安全预案、通知文案",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": []
+}

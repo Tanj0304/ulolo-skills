@@ -1,0 +1,16 @@
+{
+  "id": "outdoor-post-builder",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "户外助手",
+  "summary": "把零散线路信息整理成 11 章节中英双语活动帖 + 行程费用报名话术 + 多平台短文案",
+  "requires": {
+    "connector": null,
+    "tools": {
+      "read": [],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": "references/template-zh-en.md"
+}
