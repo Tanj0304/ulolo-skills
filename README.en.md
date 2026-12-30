@@ -63,11 +63,37 @@ Point your host's skill directory at `dist/generic/skills/`.
 
 ### 2. Trae
 
-Import `dist/trae/ulolo-outdoor-ops-<version>.zip`, or configure the connector manually using `connectors/ulolo-mzg/mcp.template.json`.
+```bash
+node build/build.mjs --platform trae
+node build/zip.mjs --platform trae
+```
 
-### 3. WorkBuddy / Doubao
+Output: `dist/trae/ulolo-outdoor-ops-<version>.zip`. The zip root *is* the plugin root (`package.json`, `.trae-plugin/plugin.json`, `.mcp.json`, `assets/`, `skills/`). Import it into Trae's plugin directory, or configure the connector manually with `connectors/ulolo-mzg/mcp.template.json`.
 
-Search for the plugin in the store. The package declares the bundled connector; the first call shows an authorization card where you paste your merchant-level API key.
+### 3. WorkBuddy
+
+```bash
+node build/build.mjs --platform workbuddy
+node build/zip.mjs --platform workbuddy
+```
+
+Six zips land in `dist/workbuddy/`, each with a single top-level folder named after the asset — submit them one by one:
+
+| zip | Contents |
+|---|---|
+| `mzg-publish-sop.zip` and 3 siblings | One skill (`SKILL.md` + templates) |
+| `ulolo-mzg-connector.zip` | Connector (`connector-meta.json`, `token-schema.json`, `mcp.json`, icon, bundled skill) |
+| `outdoor-activity-expert.zip` | Expert (`.codebuddy-plugin/plugin.json`, persona, avatar, bundled skills) |
+
+The connector's `mcp.json` already points at the live endpoint; the only credential to fill is `MZG_API_KEY` as described by `token-schema.json`.
+
+### 4. Doubao
+
+```bash
+node build/build.mjs --platform doubao
+```
+
+Each folder under `dist/doubao/<package>/` is an uploadable project (`plugin.json` + `project.json` + icon + `skills/`); the connector package also carries `mcp.json` and the auth declaration. The `id` in `plugin.json` is the platform-assigned `resourceId` — **do not edit it**, or the upload will no longer match the existing store entry.
 
 ---
 

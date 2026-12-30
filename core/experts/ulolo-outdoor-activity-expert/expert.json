@@ -74,6 +74,13 @@
       "icon": "assets/icon.png",
       "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
       "is_minor_included": "false"
+    },
+    "workbuddy": {
+      "dir_name": "outdoor-activity-expert",
+      "manifest_dir": ".codebuddy-plugin",
+      "expert_type": "agent",
+      "category_id": "06-ContentCreative",
+      "avatar": "avatars/expert.png"
     }
   },
   "references": [

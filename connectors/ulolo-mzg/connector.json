@@ -42,6 +42,32 @@
           }
         }
       }
+    },
+    "workbuddy": {
+      "name": "媒掌柜发布助手",
+      "name_zh": "媒掌柜发布助手",
+      "name_en": "Media Publisher",
+      "description": "Publish to Xiaohongshu, Douyin, Kuaishou, Shipinhao and Weibo in one workflow: manage accounts and materials, browse selectable background audio, validate and dry-run before publishing, submit posts with confirmation, track results, audit and process outdoor activities, and provision new environments (fingerprint browser + account) with proxy lookup and account attribute updates after confirmation.",
+      "description_zh": "媒掌柜全流程：查账号素材、选配乐、校验查重、预检发布回读；审计处理户外活动；新增环境建场与账号属性分配。",
+      "description_en": "Publishing, outdoor ops, rendering, environment provisioning and account attribute updates.",
+      "type": "mcp",
+      "auth_mode": "token",
+      "min_workbuddy_version": "4.23.0",
+      "examples_zh": [
+        "帮我把这场活动一次发到小红书、抖音、视频号，发之前先校验查重",
+        "店铺里有哪些能用的账号和素材？离职同事的账号还能不能用",
+        "从「我上传的」音频里挑一段轻快配乐，配到这条视频上",
+        "查一下最近发稿：哪些平台失败了，哪条内容带来了报名",
+        "看本店活动详情写文案，用模板生成海报/封面并审计户外活动；按需设置虚拟报名人数或刷新团期成团状态"
+      ],
+      "examples_en": [
+        "Publish this activity to Xiaohongshu, Douyin and Shipinhao at once, validate and check duplicate first",
+        "Which accounts and materials does my shop have? Are former staff accounts still usable",
+        "Pre-publish check: will this note be flagged duplicate or exceed field limits",
+        "Check recent posts: which platforms failed and which content brought signups",
+        "Read activity facts for copy, preview or render posters and covers, and audit outdoor activities"
+      ],
+      "icon": "assets/app-icon.svg"
     }
   }
 }

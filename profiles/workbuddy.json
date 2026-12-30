@@ -32,6 +32,16 @@
     "kind": "skill-zip",
     "layout": "flat",
     "iconSpec": { "width": 512, "height": 512, "format": "png", "maxBytes": 500000 },
+    "brandIcon": "core/bundles/ulolo-outdoor-ops/assets/app-icon.svg",
+    "connectorPackage": {
+      "dir": "connector/ulolo-mzg-connector",
+      "meta": "connector-meta.json",
+      "tokenSchema": "token-schema.json",
+      "mcp": "mcp.json",
+      "icon": "icon.svg",
+      "readme": "README.md",
+      "skillsDir": "skills"
+    },
     "expertPackage": {
       "manifest": "plugin.json",
       "agentsDir": "agents",

@@ -63,11 +63,37 @@ node build/build.mjs --platform generic
 
 ### 方式二：Trae
 
-下载 `dist/trae/ulolo-outdoor-ops-<version>.zip` 导入，或在 MCP 设置里按 `connectors/ulolo-mzg/mcp.template.json` 手动配置连接器。
+```bash
+node build/build.mjs --platform trae
+node build/zip.mjs --platform trae
+```
 
-### 方式三：WorkBuddy / 豆包
+产物 `dist/trae/ulolo-outdoor-ops-<version>.zip`，zip 根即插件根（`package.json` / `.trae-plugin/plugin.json` / `.mcp.json` / `assets/` / `skills/`）。导入 Trae 的插件目录即可，也可按 `connectors/ulolo-mzg/mcp.template.json` 在 MCP 设置里手配。
 
-在插件商店搜索「优啰户外」或「媒掌柜」。插件包内置连接器声明，首次调用会弹出授权卡，填商户级 API Key 即可。
+### 方式三：WorkBuddy
+
+```bash
+node build/build.mjs --platform workbuddy
+node build/zip.mjs --platform workbuddy
+```
+
+产物 `dist/workbuddy/` 下 6 个 zip，每个 zip 顶层是与资产同名的目录，按开放平台要求逐个提交：
+
+| zip | 内容 |
+|---|---|
+| `mzg-publish-sop.zip` 等 4 个 | 单个技能（`SKILL.md` + 附带模板） |
+| `ulolo-mzg-connector.zip` | 连接器（`connector-meta.json` / `token-schema.json` / `mcp.json` / 图标 / 内嵌技能） |
+| `outdoor-activity-expert.zip` | 专家（`.codebuddy-plugin/plugin.json` / 人设 / 头像 / 内置技能） |
+
+连接器的 `mcp.json` 已写真实服务地址，凭据只需按 `token-schema.json` 里的 `MZG_API_KEY` 填一次。
+
+### 方式四：豆包
+
+```bash
+node build/build.mjs --platform doubao
+```
+
+`dist/doubao/<包名>/` 每个目录就是一个可上传工程（`plugin.json` + `project.json` + 图标 + `skills/`）；连接器包另含 `mcp.json` 与授权声明。`plugin.json` 里的 `id` 是平台分配的 `resourceId`，**不要手改**，否则上传后对不上已有条目。
 
 ---
 

@@ -27,12 +27,20 @@
 | `outdoor-post-builder` | 1.0.4 → 2.0.0 | 仅调整 frontmatter 与许可字段，正文未改 |
 | `ulolo-team-building-planner` | 1.0.0 → 2.0.0 | 同上 |
 
-### 已知差异（待下一版收口）
+### 平台包装配（M1）
 
-- 技能正文引用 **47** 个工具，连接器实际提供 **53** 个。差额工具的说明尚未写入技能，
-  能力对账在 M1 阶段以 `tools/list` 实测为准补齐。
-- `outdoor-daily-ops` 的标题仍写「16 条日常指令」，但正文 SOP 表已扩到 18 条
-  （新增建场、账号属性分配两条）。标题与表体在下一版对齐。
+- **豆包**：6 个可上传工程（4 技能 + 连接器 + 专家），每个工程含 `plugin.json` / `project.json` /
+  `com.doubao/assets/icon.png` 与 `skills/`；连接器工程另含 `mcp.json` 与授权声明。
+- **Trae**：单包 `dist/trae/ulolo-outdoor-ops-<version>.zip`，zip 根即插件根。
+- **WorkBuddy**：6 个 zip（4 技能 + 连接器 + 专家），每个 zip 顶层是与资产同名的目录。
+- **能力对账**：技能正文引用的工具与服务端真值从 47/53 收敛为 **53/53 完全一致**——
+  删掉 `mzg_open`（它是 Key 类型名，不是工具），补齐 7 个真实工具并标注读写分级。
+  `connectors/ulolo-mzg/tools.md` 改由连接器源码 `server.registerTool` 定义生成（33 只读 / 20 写）。
+- **打包**：新增 `build/zip.mjs`，零依赖内置 ZIP 写入器，按平台产出可提交 zip。
+
+### 已收口（M1）
+
+- `outdoor-daily-ops` 的标题、描述与正文条数已统一为 **18 条**（原标题写 16 条，正文实际 18 条）。
 
 ## 未发布
 

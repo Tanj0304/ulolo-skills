@@ -397,7 +397,8 @@ function buildExpert(profile, outRoot, perEntity, skillsBase) {
     return pkgDir;
   }
 
-  const dest = path.join(outRoot, 'experts', expertId);
+  const dirName = manifest.platform_meta?.[profile.platform]?.dir_name ?? expertId;
+  const dest = path.join(outRoot, 'experts', dirName);
   fs.mkdirSync(dest, { recursive: true });
   fs.copyFileSync(manifestPath, path.join(dest, 'expert.json'));
   fs.cpSync(path.join(expertDir, 'agents'), path.join(dest, 'agents'), { recursive: true });
@@ -409,6 +410,109 @@ function buildExpert(profile, outRoot, perEntity, skillsBase) {
     else console.log(`  ! 专家依赖的技能 ${s} 未产出，跳过装配`);
   }
   return dest;
+}
+
+/** WorkBuddy 提交材料：连接器目录 + 专家平台清单 */
+function buildWorkbuddyExtras(profile, outRoot, skillsBase) {
+  const pkg = profile.package ?? {};
+  const conn = JSON.parse(fs.readFileSync(path.join(ROOT, 'connectors', 'ulolo-mzg', 'connector.json'), 'utf8'));
+  const wb = conn.platform_meta?.[profile.platform];
+  if (!wb) throw new Error('连接器缺少 platform_meta.workbuddy');
+
+  const cp = pkg.connectorPackage;
+  if (cp) {
+    const dir = path.join(outRoot, cp.dir);
+    writeJSON(path.join(dir, cp.meta), {
+      name: wb.name,
+      name_zh: wb.name_zh,
+      name_en: wb.name_en,
+      description: wb.description,
+      description_zh: wb.description_zh,
+      description_en: wb.description_en,
+      source: conn.id,
+      type: wb.type,
+      auth_mode: wb.auth_mode,
+      minWorkbuddyVersion: wb.min_workbuddy_version,
+      version: conn.version,
+      examples_zh: wb.examples_zh,
+      examples_en: wb.examples_en,
+    });
+    writeJSON(path.join(dir, cp.mcp), {
+      mcpServers: {
+        [conn.server_key]: {
+          type: 'streamableHttp',
+          url: conn.url,
+          headers: { [conn.credential.header]: '${MZG_API_KEY}' },
+          timeout: 30000,
+        },
+      },
+    });
+    writeJSON(path.join(dir, cp.tokenSchema), {
+      title: '配置媒掌柜 API Key',
+      description: conn.credential.description,
+      fields: [{
+        key: 'MZG_API_KEY',
+        label: conn.credential.label,
+        placeholder: '请输入商户级 API Key',
+        type: 'password',
+        required: true,
+        description: `凭证仅保存在本机，连接时写入请求头 ${conn.credential.header}，仅能操作该 Key 所属店铺的数据。`,
+      }],
+    });
+    const brandIcon = path.join(ROOT, pkg.brandIcon);
+    if (!fs.existsSync(brandIcon)) throw new Error(`品牌图标不存在：${pkg.brandIcon}`);
+    fs.copyFileSync(brandIcon, path.join(dir, cp.icon));
+    fs.writeFileSync(path.join(dir, cp.readme), `# ${wb.name_zh}（${wb.name_en}）
+
+连接优啰户外的媒掌柜发布服务，服务版本 ${conn.version}。
+
+- 服务地址：\`${conn.url}\`（streamableHttp）
+- 鉴权：\`${conn.credential.header}\`，填商户级 API Key（类型 mzg_open，权限含 merchant:mzg:open）
+- 工具清单：${(conn.bundled_skills ?? []).length} 个内置技能 + 完整工具表见官方仓 \`connectors/ulolo-mzg/tools.md\`
+
+凭证只保存在本机，不随连接器分发。
+`, 'utf8');
+    for (const sid of conn.bundled_skills ?? []) {
+      const src = path.join(skillsBase, sid);
+      if (!fs.existsSync(src)) throw new Error(`连接器依赖的技能 ${sid} 未产出`);
+      fs.cpSync(src, path.join(dir, cp.skillsDir, sid), { recursive: true });
+    }
+  }
+
+  const ep = pkg.expertPackage;
+  if (ep) {
+    const expertDir = path.join(ROOT, 'core', 'experts', 'ulolo-outdoor-activity-expert');
+    const exp = JSON.parse(fs.readFileSync(path.join(expertDir, 'expert.json'), 'utf8'));
+    const em = exp.platform_meta?.[profile.platform];
+    if (!em) throw new Error('专家缺少 platform_meta.workbuddy');
+    const dir = path.join(outRoot, 'experts', em.dir_name);
+    fs.mkdirSync(dir, { recursive: true });
+    // WorkBuddy 的专家清单放在 .codebuddy-plugin/ 下，中性 expert.json 不随包提交
+    fs.rmSync(path.join(dir, 'expert.json'), { force: true });
+    // 平台特化说明页（旧包里有 README.md，是提交材料的一部分）
+    const readme = path.join(expertDir, 'platform', profile.platform, 'README.md');
+    if (fs.existsSync(readme)) fs.copyFileSync(readme, path.join(dir, 'README.md'));
+    writeJSON(path.join(dir, em.manifest_dir, ep.manifest), {
+      name: exp.id,
+      version: exp.version,
+      author: { name: 'ulolo', url: 'https://github.com/Tanj0304/ulolo-skills' },
+      description: exp.description.en,
+      agents: [`./${exp.persona}`],
+      skills: (exp.bundled_skills ?? []).map((s) => `./skills/${s}`),
+      expertType: em.expert_type,
+      agentName: exp.id,
+      displayName: exp.display_name,
+      profession: exp.profession,
+      displayDescription: exp.description,
+      avatar: em.avatar,
+      categoryId: em.category_id,
+      defaultInitPrompt: exp.default_init_prompt,
+      plugin: exp.id,
+      tags: exp.tags,
+      quickPrompts: exp.quick_prompts,
+    });
+    console.log('  ✓ WorkBuddy 连接器与专家清单');
+  }
 }
 
 function main() {
@@ -436,7 +540,7 @@ function main() {
         const dest = perEntity
           ? path.join(outRoot, id, profile.package.skillsDir, id)
           : path.join(skillsBase, id);
-        renderSkill(profile, skillDir, id, dest, { withManifest: !perEntity && !singleBundle });
+        renderSkill(profile, skillDir, id, dest, { withManifest: !perEntity && !singleBundle && profile.package?.kind !== 'skill-zip' });
         if (perEntity) buildPerEntityPackage(profile, outRoot, id, skillDir);
         console.log(`  ✓ ${id}`);
       } catch (e) {
@@ -474,6 +578,14 @@ function main() {
     } catch (e) {
       failures += 1;
       console.log(`  ✗ 专家：${e.message}`);
+    }
+    if (profile.package?.connectorPackage || profile.package?.expertPackage) {
+      try {
+        buildWorkbuddyExtras(profile, outRoot, skillsBase);
+      } catch (e) {
+        failures += 1;
+        console.log(`  ✗ WorkBuddy 材料：${e.message}`);
+      }
     }
     if (singleBundle) fs.rmSync(path.join(outRoot, '_staging'), { recursive: true, force: true });
   }
