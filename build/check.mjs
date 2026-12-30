@@ -10,8 +10,9 @@ import { check as redact } from './checks/redact.mjs';
 import { check as placeholders } from './checks/placeholders.mjs';
 import { check as hostword } from './checks/hostword.mjs';
 import { check as frontmatter } from './checks/frontmatter.mjs';
+import { check as toolrefs } from './checks/toolrefs.mjs';
 
-const gates = [redact, hostword, placeholders, frontmatter];
+const gates = [redact, hostword, placeholders, frontmatter, toolrefs];
 
 let failed = 0;
 console.log('ulolo-skills 静态门禁\n' + '='.repeat(56));
