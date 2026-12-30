@@ -13,11 +13,21 @@
   },
   "entry": "SKILL.md",
   "references": "references/template-zh-en.md",
-  "platform_descriptions": {
+  "platform_meta": {
     "doubao": {
+      "display_name": {
+        "zh": "户外助手",
+        "en": "Outdoor Post Builder"
+      },
+      "display_description": {
+        "zh": "把零散线路信息一次整理成可直接排版发布的中英双语活动帖：11 章节结构（概览、亮点、行程、集合、费用、优惠、退款、装备、安全、FAQ、领队/组织方），行程时间轴与集合表一致、费用三段式，并提炼公众号/秀米/小红书/报名页短文案；缺信息集中追问并列出待确认清单，不编造价格与集合点。",
+        "en": ""
+      },
       "description": "用户要写户外活动帖、招募帖、行程安排、费用说明、报名须知、中英双语活动帖，或要从中提炼公众号/朋友圈/小红书短文案时使用；按 11 章节模板输出，行程与费用表格化，缺信息先追问，不编造价格与集合点。",
-      "display_name": "户外助手",
-      "display_description": "把零散线路信息一次整理成可直接排版发布的中英双语活动帖：11 章节结构（概览、亮点、行程、集合、费用、优惠、退款、装备、安全、FAQ、领队/组织方），行程时间轴与集合表一致、费用三段式，并提炼公众号/秀米/小红书/报名页短文案；缺信息集中追问并列出待确认清单，不编造价格与集合点。"
+      "resource_id": "7724277692778122493",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
     }
   }
 }

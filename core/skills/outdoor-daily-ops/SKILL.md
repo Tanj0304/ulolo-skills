@@ -55,11 +55,11 @@ requires_connector: ulolo-mzg
 | 能力类别 | 代表工具 | 读/写 | 开启条件 |
 |---|---|---|---|
 | 基础探活/身份 | mzg_ping、mzg_whoami | 只读 | 连接器已安装 + 有效 mzg_open Key |
-| 户外只读巡检 | mzg_outdoor_audit、mzg_outdoor_activity_list、mzg_outdoor_activity_detail、mzg_outdoor_popular_activities、mzg_outdoor_today_todos、mzg_outdoor_signup_export | 只读 | 同上；导出固定脱敏 |
+| 户外只读巡检 | mzg_outdoor_audit、mzg_outdoor_activity_list、mzg_outdoor_activity_detail、mzg_outdoor_popular_activities、mzg_outdoor_today_todos、mzg_outdoor_signup_export、mzg_outdoor_preflight（写操作可行性预检，无副作用） | 只读 | 同上；导出固定脱敏 |
 | 素材/模板/渲染 | mzg_materials、mzg_material_folders、mzg_audio_selectable、mzg_render_templates、mzg_render_preview、mzg_render_task、mzg_render_task_create | 读 + 写（建渲染任务） | 核心写开关开启 |
-| 内容发布 | mzg_accounts、mzg_schema_fields、mzg_validate_publish、mzg_check_similarity、mzg_dry_run、mzg_publish、mzg_task_status、mzg_publish_records | 读 + 写（发布） | 核心写开关开启 + 账号就绪 |
+| 内容发布 | mzg_accounts、mzg_schema_fields、mzg_validate_publish、mzg_check_similarity、mzg_dry_run、mzg_publish、mzg_task_status、mzg_publish_records、mzg_topics_check（话题校验与候选）、mzg_probe_login（账号登录态真实预检）、mzg_publish_metrics（按日期批量取发布指标） | 读 + 写（发布） | 核心写开关开启 + 账号就绪 |
 | 环境/账号管理 | mzg_proxies（代理池只读）、mzg_provision_batches/detail（建场批次只读）、mzg_provision_create（批量建场：指纹浏览器+环境+账号）、mzg_account_update（发布时段/人物画像/常用地点） | 读 + 写 | 核心写开关开启；建场还需后端 `ulolo.mzg.open.provision-enabled=true` 且 Key 含 `merchant:mzg:provision` |
-| 户外写操作 | mzg_outdoor_cover_process、mzg_outdoor_material_process、mzg_outdoor_early_bird_set/rollback、mzg_outdoor_group_virtual_signup_set/rollback、mzg_outdoor_group_form | 写 | 双写开关开启 + 管理员权限 |
+| 户外写操作 | mzg_outdoor_cover_process、mzg_outdoor_material_process、mzg_outdoor_early_bird_set/rollback、mzg_outdoor_group_virtual_signup_set/rollback、mzg_outdoor_group_form、mzg_outdoor_activity_content_update（活动正文/价格局部更新）、mzg_outdoor_group_update（团期字段局部更新）、mzg_outdoor_group_category_write（团期票档增量写入） | 写 | 双写开关开启 + 管理员权限；三个局部更新工具默认仅预览 |
 | 技能更新 | 无开放工具 | — | 在宿主技能/连接器市场更新或重新上传技能包后新建会话 |
 
 ### 0.5 工具可用后的固定健康检查

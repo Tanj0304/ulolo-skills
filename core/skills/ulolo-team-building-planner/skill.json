@@ -13,11 +13,21 @@
   },
   "entry": "SKILL.md",
   "references": [],
-  "platform_descriptions": {
+  "platform_meta": {
     "doubao": {
+      "display_name": {
+        "zh": "团建与活动策划",
+        "en": "Team Building & Activity Planner"
+      },
+      "display_description": {
+        "zh": "面向企业 HR、部门/社团组织者、亲子与朋友聚会的通用活动与团建策划：需求诊断 → 2–3 套方案对比 → 半日/一日/两日流程时间表 → 破冰与分组游戏 → 预算明细 → 物料与人员分工 → 安全与雨天/高温备案 → 通知文案与复盘问卷。缺信息一次集中追问，价格与场地未确认一律用占位符。",
+        "en": ""
+      },
       "description": "用户提到团建、公司/部门团建、活动策划、活动方案、流程时间表、破冰游戏、分组游戏、预算、亲子活动、社团活动或朋友聚会时使用；输出需求诊断、2–3 套方案对比与可执行时间表，缺信息先追问，不编造价格与场地。",
-      "display_name": "团建与活动策划",
-      "display_description": "面向企业 HR、部门/社团组织者、亲子与朋友聚会的通用活动与团建策划：需求诊断 → 2–3 套方案对比 → 半日/一日/两日流程时间表 → 破冰与分组游戏 → 预算明细 → 物料与人员分工 → 安全与雨天/高温备案 → 通知文案与复盘问卷。缺信息一次集中追问，价格与场地未确认一律用占位符。"
+      "resource_id": "7724277723178306821",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
     }
   }
 }

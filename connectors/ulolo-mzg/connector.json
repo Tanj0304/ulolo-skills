@@ -1,0 +1,47 @@
+{
+  "id": "ulolo-mzg-connector",
+  "server_key": "ulolo-mzg",
+  "version": "1.11.0",
+  "transport": "streamable-http",
+  "url": "https://mcp.youluo.live/mcp/ulolo-mzg",
+  "credential": {
+    "field": "apiKey",
+    "header": "X-API-Key",
+    "label": "媒掌柜 API Key",
+    "description": "在媒掌柜商户后台「设置 → API Key」生成商户级 Key（类型 mzg_open，权限含 merchant:mzg:open），仅保存在本机宿主，不随插件分发。",
+    "required": true,
+    "secret": true
+  },
+  "bundled_skills": [
+    "mzg-publish-sop"
+  ],
+  "note": "bundled_skills 只声明依赖，构建时从 core/skills 复制，不保留副本。",
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "媒掌柜发布助手",
+        "en": "Media Publisher"
+      },
+      "display_description": {
+        "zh": "把媒掌柜的多平台发布与户外运营能力接进对话：查询可用账号、分组与素材，做发布前校验与查重，试运行预检，确认后提交发布并回查任务与发稿记录；另含本店户外活动只读审计、团期与报名查询。鉴权为用户自填的商户级 API Key（X-API-Key），数据边界跟随该店铺。",
+        "en": ""
+      },
+      "description": "连接媒掌柜多平台发布服务：查账号素材、校验查重、预检发布、任务回执、户外活动与团期报名查询，需填本店 API Key。",
+      "resource_id": "7724277778983472404",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false",
+      "mcp_servers": {
+        "ulolo-mzg": {
+          "displayName": {
+            "zh": "媒掌柜发布助手",
+            "en": "Media Publisher"
+          },
+          "displayDescription": {
+            "zh": "媒掌柜多平台发布与户外运营：账号素材、校验查重、预检发布、任务回执、户外活动与团期报名查询。"
+          }
+        }
+      }
+    }
+  }
+}

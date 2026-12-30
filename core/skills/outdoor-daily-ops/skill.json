@@ -17,30 +17,36 @@
         "mzg_dry_run",
         "mzg_material_folders",
         "mzg_materials",
-        "mzg_open",
         "mzg_outdoor_activity_detail",
         "mzg_outdoor_activity_list",
         "mzg_outdoor_audit",
         "mzg_outdoor_popular_activities",
+        "mzg_outdoor_preflight",
         "mzg_outdoor_signup_export",
         "mzg_outdoor_today_todos",
         "mzg_ping",
+        "mzg_probe_login",
         "mzg_provision_batches",
         "mzg_provision_detail",
         "mzg_proxies",
+        "mzg_publish_metrics",
         "mzg_render_preview",
         "mzg_render_task",
         "mzg_render_templates",
         "mzg_schema_fields",
         "mzg_task_status",
+        "mzg_topics_check",
         "mzg_whoami"
       ],
       "write": [
         "mzg_account_update",
+        "mzg_outdoor_activity_content_update",
         "mzg_outdoor_cover_process",
         "mzg_outdoor_early_bird_rollback",
         "mzg_outdoor_early_bird_set",
+        "mzg_outdoor_group_category_write",
         "mzg_outdoor_group_form",
+        "mzg_outdoor_group_update",
         "mzg_outdoor_group_virtual_signup_rollback",
         "mzg_outdoor_group_virtual_signup_set",
         "mzg_outdoor_material_process",
@@ -59,11 +65,21 @@
   },
   "entry": "SKILL.md",
   "references": [],
-  "platform_descriptions": {
+  "platform_meta": {
     "doubao": {
+      "display_name": {
+        "zh": "户外日常运营",
+        "en": "Outdoor Daily Ops"
+      },
+      "display_description": {
+        "zh": "户外门店日常运营总入口，覆盖 16 条日常指令：团期巡检、今日脱敏报名、活动审计、热门活动排行、今日待办聚合、报名名单脱敏导出、封面与三规格素材处理、早鸟价与虚拟报名人数设置、刷新成团、朋友圈/公众号文案海报、新建环境建场与账号属性分配。所有能力经媒掌柜 MCP 连接器执行，写操作先预览、用户明确同意后 confirm=true，失败不静默重试；只读工具返回固定脱敏字段。",
+        "en": ""
+      },
       "description": "用户问在售团期、今天谁报名、导出报名名单、活动审计、热门排行、今日待办、今日发布情况、早鸟价/虚拟报名人数、成团、新建环境建场或账号属性分配时使用；经媒掌柜连接器执行，写操作先预览再确认。",
-      "display_name": "户外日常运营",
-      "display_description": "户外门店日常运营总入口，覆盖 16 条日常指令：团期巡检、今日脱敏报名、活动审计、热门活动排行、今日待办聚合、报名名单脱敏导出、封面与三规格素材处理、早鸟价与虚拟报名人数设置、刷新成团、朋友圈/公众号文案海报、新建环境建场与账号属性分配。所有能力经媒掌柜 MCP 连接器执行，写操作先预览、用户明确同意后 confirm=true，失败不静默重试；只读工具返回固定脱敏字段。"
+      "resource_id": "7724277751921839391",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
     }
   }
 }

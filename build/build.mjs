@@ -103,7 +103,7 @@ function renderBody(body, dictionary, file) {
   });
 }
 
-function buildSkill(profile, skillDir, skillId, outRoot) {
+function renderSkill(profile, skillDir, skillId, destDir, { withManifest = true } = {}) {
   const src = path.join(skillDir, 'SKILL.md');
   const { data, lists, body } = parseFrontmatter(fs.readFileSync(src, 'utf8'));
   const fmCfg = profile.frontmatter ?? {};
@@ -120,16 +120,18 @@ function buildSkill(profile, skillDir, skillId, outRoot) {
   const dropped = new Set(fmCfg.drop ?? []);
   for (const k of Object.keys(out)) if (dropped.has(k)) delete out[k];
 
-  // 2) 平台特化文案覆盖（来自 skill.json 的 platform_descriptions）
+  // 2) 平台特化文案覆盖（来自 skill.json 的 platform_meta.<platform>）
   const manifestPath = path.join(skillDir, 'skill.json');
   const manifest = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, 'utf8')) : {};
-  const ov = manifest.platform_descriptions?.[profile.platform];
+  const ov = manifest.platform_meta?.[profile.platform];
   if (ov) {
     if (ov.description) out.description = ov.description;
     if (ov.display_name || ov.display_description) {
       out.metadata ??= {};
-      if (ov.display_name) out.metadata.display_name = ov.display_name;
-      if (ov.display_description) out.metadata.display_description = ov.display_description;
+      const dn = typeof ov.display_name === 'object' ? ov.display_name.zh : ov.display_name;
+      const dd = typeof ov.display_description === 'object' ? ov.display_description.zh : ov.display_description;
+      if (dn) out.metadata.display_name = dn;
+      if (dd) out.metadata.display_description = dd;
     }
   }
 
@@ -156,7 +158,6 @@ function buildSkill(profile, skillDir, skillId, outRoot) {
   if (residual.length) throw new Error(`${skillId} 渲染后仍有占位符残留：${[...new Set(residual)].join(', ')}`);
 
   // 6) 写出
-  const destDir = path.join(outRoot, 'skills', skillId);
   fs.mkdirSync(destDir, { recursive: true });
   const fmOut = serializeFrontmatter(out, {
     ...(fmCfg.keep ?? []).includes('examples_zh') && lists.examples_zh ? { examples_zh: lists.examples_zh } : {},
@@ -164,16 +165,120 @@ function buildSkill(profile, skillDir, skillId, outRoot) {
   });
   fs.writeFileSync(path.join(destDir, 'SKILL.md'), `${fmOut}\n${renderedBody}`, 'utf8');
 
-  // 7) 附带文件
-  for (const extra of ['skill.json']) {
-    const p = path.join(skillDir, extra);
-    if (fs.existsSync(p)) fs.copyFileSync(p, path.join(destDir, extra));
+  // 7) 附带文件（skill.json 是仓内清单，平台工程不识别它）
+  if (withManifest) {
+    const p = path.join(skillDir, 'skill.json');
+    if (fs.existsSync(p)) fs.copyFileSync(p, path.join(destDir, 'skill.json'));
   }
   const refSrc = path.join(skillDir, 'references');
   if (fs.existsSync(refSrc)) {
     fs.cpSync(refSrc, path.join(destDir, 'references'), { recursive: true });
   }
   return destDir;
+}
+
+const PLUGIN_SCHEMA = 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json';
+
+function writeJSON(file, obj) {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, `${JSON.stringify(obj, null, 2)}\n`, 'utf8');
+}
+
+function writeManifest(profile, pkgDir, { name, version, meta, extra }) {
+  // 平台允许单语：只输出真实存在的语言键，不留空串
+  const i18n = (o) => Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => v && String(v).trim()));
+  const ext = {
+    displayName: i18n(meta.display_name),
+    displayDescription: i18n(meta.display_description),
+    icon: `./${profile.package.icon}`,
+    privacyPolicyUrl: meta.privacy_policy_url,
+    isMinorIncluded: meta.is_minor_included,
+    ...(extra ?? {}),
+  };
+  writeJSON(path.join(pkgDir, profile.package.manifest), {
+    $schema: PLUGIN_SCHEMA,
+    name,
+    description: meta.description,
+    extensions: { 'com.doubao': ext },
+    version,
+    id: meta.resource_id,
+  });
+}
+
+/** 单实体平台工程：一个技能一个可上传目录 */
+function buildPerEntityPackage(profile, outRoot, skillId, skillDir) {
+  const manifest = JSON.parse(fs.readFileSync(path.join(skillDir, 'skill.json'), 'utf8'));
+  const meta = manifest.platform_meta?.[profile.platform];
+  if (!meta) throw new Error(`${skillId} 缺少 platform_meta.${profile.platform}，无法装配平台工程`);
+  const pkgDir = path.join(outRoot, skillId);
+  writeManifest(profile, pkgDir, { name: skillId, version: manifest.version, meta });
+  writeJSON(path.join(pkgDir, 'project.json'), {
+    publicationType: 'PUBLIC',
+    resourceType: profile.package.kind,
+    resourceId: meta.resource_id,
+  });
+  const iconSrc = path.join(skillDir, 'assets', 'icon.png');
+  if (!fs.existsSync(iconSrc)) {
+    const spec = profile.package.iconSpec ?? {};
+    throw new Error(`${skillId} 缺少 assets/icon.png（平台要求 ${spec.width}x${spec.height} ${spec.format}）`);
+  }
+  const iconDst = path.join(pkgDir, profile.package.icon);
+  fs.mkdirSync(path.dirname(iconDst), { recursive: true });
+  fs.copyFileSync(iconSrc, iconDst);
+  return pkgDir;
+}
+
+/** 连接器工程：内置 mcp 声明与授权定义；技能正文取自本次渲染结果，不再维护第二份副本 */
+function buildConnectorPackage(profile, outRoot) {
+  const connDir = path.join(ROOT, 'connectors', 'ulolo-mzg');
+  const conn = JSON.parse(fs.readFileSync(path.join(connDir, 'connector.json'), 'utf8'));
+  const meta = conn.platform_meta?.[profile.platform];
+  if (!meta) throw new Error(`连接器缺少 platform_meta.${profile.platform}`);
+  const pkg = profile.package.connector;
+  const pkgDir = path.join(outRoot, conn.id);
+
+  writeManifest(profile, pkgDir, {
+    name: conn.id,
+    version: conn.version,
+    meta,
+    extra: meta.mcp_servers ? { mcpServers: meta.mcp_servers } : {},
+  });
+  writeJSON(path.join(pkgDir, 'project.json'), {
+    publicationType: 'PUBLIC',
+    resourceType: profile.package.kind,
+    resourceId: meta.resource_id,
+  });
+  writeJSON(path.join(pkgDir, pkg.mcpJson), {
+    mcpServers: { [conn.server_key]: { type: conn.transport, url: conn.url } },
+  });
+  writeJSON(path.join(pkgDir, pkg.authDir, `${conn.server_key}.json`), {
+    credentials: [{
+      id: conn.credential.field,
+      label: conn.credential.label,
+      description: conn.credential.description,
+      secret: conn.credential.secret,
+      required: conn.credential.required,
+      source: 2,
+    }],
+    injections: [{
+      target: 'header',
+      name: conn.credential.header,
+      value: '${' + conn.credential.field + '}',
+    }],
+  });
+
+  const iconSrc = path.join(connDir, 'assets', 'icon.png');
+  if (!fs.existsSync(iconSrc)) throw new Error('连接器缺少 assets/icon.png');
+  const iconDst = path.join(pkgDir, profile.package.icon);
+  fs.mkdirSync(path.dirname(iconDst), { recursive: true });
+  fs.copyFileSync(iconSrc, iconDst);
+
+  for (const sid of conn.bundled_skills ?? []) {
+    const src = path.join(outRoot, sid, profile.package.skillsDir, sid);
+    if (!fs.existsSync(src)) throw new Error(`连接器依赖的技能 ${sid} 未产出，装配中止`);
+    fs.cpSync(src, path.join(pkgDir, profile.package.skillsDir, sid), { recursive: true });
+  }
+  return pkgDir;
 }
 
 function main() {
@@ -192,13 +297,28 @@ function main() {
     fs.rmSync(outRoot, { recursive: true, force: true });
     fs.mkdirSync(outRoot, { recursive: true });
     console.log(`\n== ${platform} → ${path.relative(ROOT, outRoot)} ==`);
+    const perEntity = profile.package?.scope === 'per-entity';
     for (const id of ids) {
       try {
-        buildSkill(profile, path.join(skillsDir, id), id, outRoot);
+        const skillDir = path.join(skillsDir, id);
+        const dest = perEntity
+          ? path.join(outRoot, id, profile.package.skillsDir, id)
+          : path.join(outRoot, 'skills', id);
+        renderSkill(profile, skillDir, id, dest, { withManifest: !perEntity });
+        if (perEntity) buildPerEntityPackage(profile, outRoot, id, skillDir);
         console.log(`  ✓ ${id}`);
       } catch (e) {
         failures += 1;
         console.log(`  ✗ ${id}：${e.message}`);
+      }
+    }
+    if (perEntity && profile.package?.connector) {
+      try {
+        buildConnectorPackage(profile, outRoot);
+        console.log('  ✓ 连接器 ulolo-mzg-connector');
+      } catch (e) {
+        failures += 1;
+        console.log(`  ✗ 连接器：${e.message}`);
       }
     }
     // 专家装配（bundled_skills 从 core/skills 复制，不保留副本）
@@ -211,7 +331,9 @@ function main() {
       fs.cpSync(path.join(expertDir, 'avatars'), path.join(dest, 'avatars'), { recursive: true });
       const manifest = JSON.parse(fs.readFileSync(path.join(expertDir, 'expert.json'), 'utf8'));
       for (const s of manifest.bundled_skills ?? []) {
-        const sSrc = path.join(outRoot, 'skills', s);
+        const sSrc = perEntity
+          ? path.join(outRoot, s, profile.package.skillsDir, s)
+          : path.join(outRoot, 'skills', s);
         const sDst = path.join(dest, 'skills', s);
         if (fs.existsSync(sSrc)) fs.cpSync(sSrc, sDst, { recursive: true });
         else console.log(`  ! 专家依赖的技能 ${s} 未产出，跳过装配`);

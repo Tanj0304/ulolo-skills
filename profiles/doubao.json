@@ -39,6 +39,7 @@
   },
   "package": {
     "kind": "plugin",
+    "scope": "per-entity",
     "manifest": "plugin.json",
     "skillsDir": "skills",
     "icon": "com.doubao/assets/icon.png",
