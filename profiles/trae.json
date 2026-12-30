@@ -24,6 +24,7 @@
   },
   "package": {
     "kind": "trae-plugin",
+    "scope": "single",
     "layout": "plugin",
     "manifest": ".trae-plugin/plugin.json",
     "packageJson": "package.json",

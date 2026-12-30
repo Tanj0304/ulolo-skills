@@ -281,8 +281,74 @@ function buildConnectorPackage(profile, outRoot) {
   return pkgDir;
 }
 
+/** 单包形态（如 TRAE 插件）：一个工程包含多个技能 */
+function buildBundlePackages(profile, outRoot, skillsBase) {
+  const bundlesDir = path.join(ROOT, 'core', 'bundles');
+  if (!fs.existsSync(bundlesDir)) return [];
+  const conn = JSON.parse(fs.readFileSync(path.join(ROOT, 'connectors', 'ulolo-mzg', 'connector.json'), 'utf8'));
+  const made = [];
+  for (const bid of fs.readdirSync(bundlesDir)) {
+    const dir = path.join(bundlesDir, bid);
+    if (!fs.statSync(dir).isDirectory()) continue;
+    const b = JSON.parse(fs.readFileSync(path.join(dir, 'bundle.json'), 'utf8'));
+    const pkgDir = path.join(outRoot, b.id);
+
+    writeJSON(path.join(pkgDir, profile.package.manifest), {
+      name: b.id,
+      version: b.version,
+      description: b.description,
+      i18n: b.i18n,
+      author: b.author,
+      homepage: b.homepage,
+      license: b.license,
+      keywords: b.keywords,
+      skills: './skills/',
+      mcp: './.mcp.json',
+      interface: b.interface,
+    });
+
+    writeJSON(path.join(pkgDir, profile.package.packageJson), {
+      name: b.id,
+      version: b.version,
+      private: true,
+      description: `${b.interface?.shortDescription ?? b.id}（TRAE 插件包）`,
+    });
+
+    writeJSON(path.join(pkgDir, profile.package.mcp), {
+      inputs: [{
+        id: 'MZG_API_KEY',
+        type: 'promptString',
+        description: '优啰（媒掌柜）商户级 API Key，需含 merchant:mzg:open 权限；在商户端「设置 → API Key」获取',
+        password: true,
+      }],
+      mcpServers: {
+        [conn.server_key]: {
+          type: 'streamableHttp',
+          url: conn.url,
+          headers: { [conn.credential.header]: '${input:MZG_API_KEY}' },
+          timeout: 30000,
+        },
+      },
+    });
+
+    const iconSrc = path.join(dir, 'assets', 'app-icon.svg');
+    if (!fs.existsSync(iconSrc)) throw new Error(`${b.id} 缺少 assets/app-icon.svg`);
+    const iconDst = path.join(pkgDir, profile.package.icon);
+    fs.mkdirSync(path.dirname(iconDst), { recursive: true });
+    fs.copyFileSync(iconSrc, iconDst);
+
+    for (const sid of b.skills ?? []) {
+      const src = path.join(skillsBase, sid);
+      if (!fs.existsSync(src)) throw new Error(`包 ${b.id} 依赖的技能 ${sid} 未产出`);
+      fs.cpSync(src, path.join(pkgDir, profile.package.skillsDir, sid), { recursive: true });
+    }
+    made.push(b.id);
+  }
+  return made;
+}
+
 /** 专家：平台工程（per-entity）或中性目录（其余平台） */
-function buildExpert(profile, outRoot, perEntity) {
+function buildExpert(profile, outRoot, perEntity, skillsBase) {
   const expertId = 'ulolo-outdoor-activity-expert';
   const expertDir = path.join(ROOT, 'core', 'experts', expertId);
   const manifestPath = path.join(expertDir, 'expert.json');
@@ -338,7 +404,7 @@ function buildExpert(profile, outRoot, perEntity) {
   fs.mkdirSync(path.join(dest, 'avatars'), { recursive: true });
   fs.copyFileSync(path.join(expertDir, manifest.avatar), path.join(dest, 'avatars', 'expert.png'));
   for (const s of manifest.bundled_skills ?? []) {
-    const sSrc = path.join(outRoot, 'skills', s);
+    const sSrc = path.join(skillsBase ?? path.join(outRoot, 'skills'), s);
     if (fs.existsSync(sSrc)) fs.cpSync(sSrc, path.join(dest, 'skills', s), { recursive: true });
     else console.log(`  ! 专家依赖的技能 ${s} 未产出，跳过装配`);
   }
@@ -362,13 +428,15 @@ function main() {
     fs.mkdirSync(outRoot, { recursive: true });
     console.log(`\n== ${platform} → ${path.relative(ROOT, outRoot)} ==`);
     const perEntity = profile.package?.scope === 'per-entity';
+    const singleBundle = profile.package?.scope === 'single';
+    const skillsBase = singleBundle ? path.join(outRoot, '_staging', 'skills') : path.join(outRoot, 'skills');
     for (const id of ids) {
       try {
         const skillDir = path.join(skillsDir, id);
         const dest = perEntity
           ? path.join(outRoot, id, profile.package.skillsDir, id)
-          : path.join(outRoot, 'skills', id);
-        renderSkill(profile, skillDir, id, dest, { withManifest: !perEntity });
+          : path.join(skillsBase, id);
+        renderSkill(profile, skillDir, id, dest, { withManifest: !perEntity && !singleBundle });
         if (perEntity) buildPerEntityPackage(profile, outRoot, id, skillDir);
         console.log(`  ✓ ${id}`);
       } catch (e) {
@@ -385,9 +453,20 @@ function main() {
         console.log(`  ✗ 连接器：${e.message}`);
       }
     }
+    // 单包形态（TRAE 等）：把声明的技能装进一个插件工程
+    if (singleBundle) {
+      try {
+        const made = buildBundlePackages(profile, outRoot, skillsBase);
+        for (const bid of made) console.log(`  ✓ 包 ${bid}`);
+      } catch (e) {
+        failures += 1;
+        console.log(`  ✗ 包装配：${e.message}`);
+      }
+    }
+
     // 专家装配
     try {
-      const expertOut = buildExpert(profile, outRoot, perEntity);
+      const expertOut = buildExpert(profile, outRoot, perEntity, skillsBase);
       if (expertOut) {
         const rel = path.relative(outRoot, expertOut);
         console.log(`  ✓ 专家 ulolo-outdoor-activity-expert（${perEntity ? '平台工程' : '中性目录'}：${rel}）`);
@@ -396,6 +475,7 @@ function main() {
       failures += 1;
       console.log(`  ✗ 专家：${e.message}`);
     }
+    if (singleBundle) fs.rmSync(path.join(outRoot, '_staging'), { recursive: true, force: true });
   }
   console.log(failures ? `\n构建失败 ${failures} 项` : '\n构建完成');
   process.exitCode = failures ? 1 : 0;

@@ -1,0 +1,72 @@
+{
+  "id": "ulolo-outdoor-ops",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "description": "Outdoor activity operations toolkit for solo operators and clubs: turn scattered route notes into publish-ready bilingual activity posts, plan team building and group activities, run daily outdoor ops SOPs, and publish to Xiaohongshu / Douyin / Kuaishou / Shipinhao / Weibo through the Ulolo MCP connector with validate and dry-run before publishing.",
+  "i18n": {
+    "display_name": {
+      "en": "Ulolo Outdoor Ops",
+      "zh-cn": "优啰户外运营",
+      "ja": "Ulolo アウトドア運営"
+    },
+    "description": {
+      "en": "Write bilingual activity posts, plan team building, run daily outdoor SOPs, and publish across platforms through the Ulolo connector",
+      "zh-cn": "写中英双语活动帖、策划团建与活动、执行户外日常 SOP，并通过优啰连接器分发到小红书/抖音/快手/视频号/微博",
+      "ja": "バイリンガルなイベント投稿の作成、チームビルディング企画、日次 SOP の実行、各プラットフォームへの配信"
+    }
+  },
+  "author": {
+    "name": "ulolo",
+    "url": "https://www.youluo.live"
+  },
+  "homepage": "https://www.youluo.live",
+  "keywords": [
+    "outdoor",
+    "activity",
+    "team-building",
+    "content",
+    "publishing",
+    "xiaohongshu",
+    "douyin",
+    "kuaishou",
+    "mcp"
+  ],
+  "interface": {
+    "displayName": "优啰户外运营",
+    "shortDescription": "户外活动帖、团建策划、日常运营 SOP 与多平台分发的成套能力",
+    "longDescription": "面向户外一人公司、俱乐部与领队的运营工具箱：把零散线路信息整理成 11 章节中英双语活动帖；按需求诊断输出团建方案对比、流程时间表、破冰分组、预算与安全预案；提供户外日常运营指令 SOP；并可通过优啰连接器在获得授权后校验、预检并分发内容到小红书、抖音、快手、视频号、微博，回读发布结果。所有工具调用都在你填写的商户级 API Key 授权范围内执行。",
+    "developerName": "ulolo",
+    "category": "Productivity",
+    "capabilities": [
+      "Read",
+      "Write",
+      "Interactive"
+    ],
+    "websiteURL": "https://www.youluo.live",
+    "privacyPolicyURL": "https://www.youluo.live/legal/privacy.html",
+    "termsOfServiceURL": "https://www.youluo.live/legal/terms.html",
+    "defaultPrompt": [
+      "把这条徒步线路整理成 11 章节中英双语活动帖，缺什么先一次问我",
+      "帮我策划一天的户外团建：方案对比、流程表、破冰游戏和预算",
+      "把这条活动内容校验查重后分发到小红书和抖音，先预检再发布",
+      "按户外日常运营 SOP 检查今天的账号、素材和发布任务"
+    ],
+    "brandColor": "#0F766E",
+    "composerIcon": "./assets/app-icon.svg",
+    "logo": "./assets/app-icon.svg",
+    "screenshots": []
+  },
+  "skills": [
+    "mzg-publish-sop",
+    "outdoor-daily-ops",
+    "outdoor-post-builder",
+    "ulolo-team-building-planner"
+  ],
+  "connector": {
+    "id": "ulolo-mzg",
+    "skills": [
+      "mzg-publish-sop"
+    ]
+  },
+  "note": "包级清单：声明本包包含哪些技能、面向市场的对外文案。license 从源稿的 Proprietary 纠正为 Apache-2.0（本仓对外授权口径）。"
+}
