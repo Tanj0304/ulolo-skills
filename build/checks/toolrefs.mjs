@@ -72,6 +72,9 @@ export function check() {
       if (declaredRead.includes(t) && wr.has(t) && !ro.has(t)) {
         errors.push(`${id}: ${t} 是写工具（服务端标写操作），却声明在 tools.read`);
       }
+      if (declaredWrite.includes(t) && ro.has(t) && !wr.has(t)) {
+        errors.push(`${id}: ${t} 是只读工具，却声明在 tools.write（会让执行侧误判需要写开关，也会把只读能力挡在门槛外）`);
+      }
     }
     for (const t of usedInText) {
       if (all.has(t) && !declared.has(t)) errors.push(`${id}: 正文用到 ${t} 但 skill.json 未声明（读写级别不清）`);

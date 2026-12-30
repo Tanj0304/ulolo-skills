@@ -30,12 +30,16 @@
         "mzg_provision_detail",
         "mzg_proxies",
         "mzg_publish_metrics",
+        "mzg_publish_records",
+        "mzg_publish_task_stats",
+        "mzg_publish_tasks",
         "mzg_render_preview",
         "mzg_render_task",
         "mzg_render_templates",
         "mzg_schema_fields",
         "mzg_task_status",
         "mzg_topics_check",
+        "mzg_validate_publish",
         "mzg_whoami"
       ],
       "write": [
@@ -52,11 +56,7 @@
         "mzg_outdoor_material_process",
         "mzg_provision_create",
         "mzg_publish",
-        "mzg_publish_records",
-        "mzg_publish_task_stats",
-        "mzg_publish_tasks",
-        "mzg_render_task_create",
-        "mzg_validate_publish"
+        "mzg_render_task_create"
       ]
     },
     "permissions": [
