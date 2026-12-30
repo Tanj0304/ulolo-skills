@@ -1,0 +1,51 @@
+{
+  "id": "outdoor-activity-launch",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "活动上线与自查",
+  "summary": "团期票档、早鸟价、封面与三规格素材、成团，配 12 项上线自查与回滚矩阵",
+  "requires": {
+    "connector": "ulolo-mzg",
+    "tools": {
+      "read": [
+        "mzg_ping",
+        "mzg_whoami",
+        "mzg_outdoor_preflight",
+        "mzg_outdoor_audit",
+        "mzg_outdoor_activity_list",
+        "mzg_outdoor_activity_detail",
+        "mzg_materials",
+        "mzg_material_folders"
+      ],
+      "write": [
+        "mzg_outdoor_cover_process",
+        "mzg_outdoor_material_process",
+        "mzg_outdoor_early_bird_set",
+        "mzg_outdoor_early_bird_rollback",
+        "mzg_outdoor_group_form",
+        "mzg_outdoor_group_update",
+        "mzg_outdoor_group_category_write",
+        "mzg_outdoor_group_virtual_signup_set",
+        "mzg_outdoor_group_virtual_signup_rollback"
+      ]
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "活动上线与自查",
+        "en": "Outdoor Activity Launch"
+      },
+      "display_description": {
+        "zh": "把已建活动补全到可开卖：团期字段更新与票档增量写入、早鸟价批量设置与按批次回滚、封面与三规格素材处理、虚拟报名人数、团期成型，并输出 12 项上线自查（状态、团期、票档、价格自洽、名额、集合信息、退改规则、封面、详情图、难度适龄、费用装备、图文一致）。写操作一律预检先行、默认仅预览、二次确认才落库、批量留批次号、写完回读；新建活动本体与上下架仍在商家后台。",
+        "en": "团期票档、早鸟价、封面与三规格素材、成团，配 12 项上线自查与回滚矩阵"
+      },
+      "description": "活动要上架、配团期票档、设早鸟价、换封面、处理素材、设虚拟报名、做团期成型，或要检查活动有没有问题时使用；写操作预检先行、预览为默认、二次确认才落库，并给 12 项自查与回滚方式。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

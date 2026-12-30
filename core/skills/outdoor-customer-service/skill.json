@@ -1,0 +1,39 @@
+{
+  "id": "outdoor-customer-service",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "户外客服与售后",
+  "summary": "四类工单分诊 + 只读取证 + 退款口径 + 四段话术，审批交后台人工",
+  "requires": {
+    "connector": "ulolo-mzg",
+    "tools": {
+      "read": [
+        "mzg_ping",
+        "mzg_whoami",
+        "mzg_outdoor_today_todos",
+        "mzg_outdoor_signup_export",
+        "mzg_outdoor_activity_list",
+        "mzg_outdoor_activity_detail"
+      ],
+      "write": []
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "户外客服与售后",
+        "en": "Outdoor Customer Service"
+      },
+      "display_description": {
+        "zh": "处理户外活动与门店客服售后：把消息分成报名咨询、退款申请、行程变更、投诉差评四类，用今日待办、报名脱敏导出与活动详情取证，按「谁的原因 + 进行到哪一步」定退款口径，输出共情—事实—方案—下一步四段话术，标出需人工审批的部分；连接器不含退款接口，审批一律交后台人工，名单沟通遵守脱敏边界。",
+        "en": "四类工单分诊 + 只读取证 + 退款口径 + 四段话术，审批交后台人工"
+      },
+      "description": "客户要退款、投诉、问报名、要改期，或需要一段对外话术时使用；先分四类工单，再用只读工具查真实报名与活动事实，按退款口径表定结论，输出四段话术；审批与赔付明确交回人工。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "mzg-account-matrix",
+  "version": "2.0.0",
+  "license": "Apache-2.0",
+  "display_name": "自媒体账号矩阵",
+  "summary": "账号与分组盘点、发布时段、人物画像、常用地点、建场、巡检与掉线处置",
+  "requires": {
+    "connector": "ulolo-mzg",
+    "tools": {
+      "read": [
+        "mzg_ping",
+        "mzg_whoami",
+        "mzg_accounts",
+        "mzg_account_groups",
+        "mzg_hosts",
+        "mzg_proxies",
+        "mzg_provision_batches",
+        "mzg_provision_detail",
+        "mzg_probe_login",
+        "mzg_channel_status",
+        "mzg_schema_fields"
+      ],
+      "write": [
+        "mzg_account_update",
+        "mzg_provision_create"
+      ]
+    }
+  },
+  "entry": "SKILL.md",
+  "references": [],
+  "platform_meta": {
+    "doubao": {
+      "display_name": {
+        "zh": "自媒体账号矩阵",
+        "en": "Mzg Account Matrix"
+      },
+      "display_description": {
+        "zh": "管理多平台自媒体账号矩阵：盘点账号/分组/宿主/代理/建场批次并标注可验证的问题；按平台流量峰、同号间隔、矩阵错峰三条约束设计发布时段；用身份、内容偏好、语言风格、地理锚点、禁忌五维写人物画像，保证任意两号不同源；维护常用地点；批量建场生成指纹环境与账号记录（环境参数与代理地区必须同域）；日常巡检登录态、通道、宿主、代理四项，并按红线清单避免同源与风控。",
+        "en": "账号与分组盘点、发布时段、人物画像、常用地点、建场、巡检与掉线处置"
+      },
+      "description": "要盘点发布账号、看哪些号掉线、设计发布时段与人设、维护常用地点、批量建场，或排查限流与风控时使用；账号写操作需二次确认，建场另需权限与服务端开关。",
+      "icon": "assets/icon.png",
+      "privacy_policy_url": "https://www.youluo.live/users/agreement_rules?type=userprivacyinfo",
+      "is_minor_included": "false"
+    }
+  }
+}

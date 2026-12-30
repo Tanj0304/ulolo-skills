@@ -30,11 +30,11 @@
 | 内容生产 | `social-copy-multi` | 一稿多投改写：事实卡锁定 + 六平台规格（小红书/抖音/视频号/朋友圈/公众号/微博），逐版回核 | 否 | 已就绪 |
 | 内容生产 | `poster-brief` | 海报 / 封面 brief：尺寸用途、三级信息层级、主视觉四要素、验收清单（有生成能力则出图） | 否 | 已就绪 |
 | 客户与订单 | `outdoor-daily-ops` | 门店日常运营总入口：团期巡检、今日报名、待办聚合、导出、封面素材、早鸟价、虚拟报名、成团 | 是 | 已就绪 |
-| 客户与订单 | `outdoor-customer-service` | 报名咨询 / 退款 / 评价回复话术，接今日待办与退款待审 | 是（只读） | 规划中 |
+| 客户与订单 | `outdoor-customer-service` | 四类工单分诊（咨询/退款/改期/投诉）+ 只读取证 + 退款口径表 + 四段话术；退款审批交后台人工 | 是（只读） | 已就绪 |
 | 商品与活动 | `ulolo-team-building-planner` | 需求诊断 → 2–3 套方案对比、流程表、破冰游戏、预算、安全预案、通知文案 | 否 | 已就绪 |
-| 商品与活动 | `outdoor-activity-launch` | 活动创建 → 团期 → 早鸟 → 三规格素材 → 封面 → 上架自查清单 | 是（写） | 规划中 |
+| 商品与活动 | `outdoor-activity-launch` | 团期票档 → 早鸟价（含按批次回滚）→ 三规格素材 → 封面 → 成团，配 12 项上线自查与回滚矩阵；新建活动本体仍在后台 | 是（写） | 已就绪 |
 | 自媒体矩阵 | `mzg-publish-sop` | 发布全流程：账号 → 字段 → 素材 → 校验 → 查重 → 试运行 → 确认发布 → 回查 | 是 | 已就绪 |
-| 自媒体矩阵 | `mzg-account-matrix` | 账号矩阵与环境管理：建场、发布时段、人物画像、常用地点、代理池只读 | 是（写） | 规划中 |
+| 自媒体矩阵 | `mzg-account-matrix` | 账号/分组/宿主/代理盘点、发布时段、五维人物画像、常用地点、建场、登录态巡检与掉线处置 | 是（写） | 已就绪 |
 | 数据与报表 | `daily-report` | 经营日报（七段）与周报（环比 + Top/Bottom + 发布产出），只读取数、缺口明示 | 是（只读） | 已就绪 |
 | 数据与报表 | `data-reconcile` | 对账与异常分诊：三张对照表逐单比对 + 发布失败决策树，输出带单号的差异清单 | 是（只读） | 已就绪 |
 | 通用办公 | `meeting-notes` | 会议纪要三层结构（发言归属 / 编号决议 / 六要素行动项）+ 三版分发稿 | 否 | 已就绪 |
@@ -43,7 +43,7 @@
 | 通用办公 | `deck-builder` | 一句话主张 + 故事线 + 页数预算 + 逐页卡片（结论式标题/三要点/证据/口播） | 否 | 已就绪 |
 | 通用办公 | `email-composer` | 五级语气、主题即结论的邮件骨架、四阶催办、通知模板、发送前检查 | 否 | 已就绪 |
 
-> 标「规划中」的技能不会以可用形态出现——本仓不放空壳。当前 **13 个已就绪 / 3 个规划中**；通用办公五件套不依赖连接器，克隆下来即可用。
+> 16 个技能**全部已就绪**，不放空壳。通用办公五件套、一稿多投、海报 brief、团建策划不依赖连接器，克隆下来即可用；其余技能接入优啰连接器后生效，写操作默认仅预览、二次确认才落库。
 
 ---
 
@@ -72,7 +72,7 @@ node build/zip.mjs --platform trae
 
 | 包 | 内容 | 连接器 |
 |---|---|---|
-| `ulolo-outdoor-ops-<version>.zip` | 户外运营八技能（活动帖、一稿多投、海报 brief、团建、日常 SOP、日报、对账、发布 SOP） | 需要 |
+| `ulolo-outdoor-ops-<version>.zip` | 户外运营十一技能（活动帖、一稿多投、海报 brief、团建、客服、上线自查、账号矩阵、日常 SOP、日报、对账、发布 SOP） | 需要 |
 | `ulolo-office-kit-<version>.zip` | 通用办公五技能（纪要、文档、表格、演示、邮件） | 不需要 |
 
 导入 Trae 的插件目录即可；需要连接器时也可按 `connectors/ulolo-mzg/mcp.template.json` 在 MCP 设置里手配。
@@ -84,11 +84,11 @@ node build/build.mjs --platform workbuddy
 node build/zip.mjs --platform workbuddy
 ```
 
-产物 `dist/workbuddy/` 下 15 个 zip（13 技能 + 连接器 + 专家），每个 zip 顶层是与资产同名的目录，按开放平台要求逐个提交：
+产物 `dist/workbuddy/` 下 18 个 zip（16 技能 + 连接器 + 专家），每个 zip 顶层是与资产同名的目录，按开放平台要求逐个提交：
 
 | zip | 内容 |
 |---|---|
-| `mzg-publish-sop.zip` 等 13 个 | 单个技能（`SKILL.md` + 附带模板） |
+| `mzg-publish-sop.zip` 等 16 个 | 单个技能（`SKILL.md` + 附带模板） |
 | `ulolo-mzg-connector.zip` | 连接器（`connector-meta.json` / `token-schema.json` / `mcp.json` / 图标 / 内嵌技能） |
 | `outdoor-activity-expert.zip` | 专家（`.codebuddy-plugin/plugin.json` / 人设 / 头像 / 内置技能） |
 

@@ -30,11 +30,11 @@ Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** =
 | Content | `social-copy-multi` | One draft into six channels (Xiaohongshu, Douyin script, Shipinhao, Moments, WeChat article, Weibo) with a locked fact sheet and per-version re-check | No | ready |
 | Content | `poster-brief` | Poster / cover brief: size and placement, three-level hierarchy, four-part key visual, acceptance checklist (renders when generation is available) | No | ready |
 | Customer & orders | `outdoor-daily-ops` | Shop daily-ops entry point: group-date audit, today's sign-ups, to-do rollup, export, covers & materials, early-bird pricing, virtual sign-up counts, group confirmation | Yes | ready |
-| Customer & orders | `outdoor-customer-service` | Inquiry / refund / review reply scripts wired to today's to-dos | Yes (read) | planned |
+| Customer & orders | `outdoor-customer-service` | Triage four ticket types (inquiry / refund / reschedule / complaint), pull booking facts read-only, apply a refund decision table, draft four-part replies; refund approval stays manual | Yes (read) | ready |
 | Product & activity | `ulolo-team-building-planner` | Needs diagnosis → 2–3 option comparison, agenda, icebreakers, budget, safety plan, announcement copy | No | ready |
-| Product & activity | `outdoor-activity-launch` | Create activity → group dates → early bird → three-spec materials → cover → pre-launch checklist | Yes (write) | planned |
+| Product & activity | `outdoor-activity-launch` | Sessions and price tiers → early-bird pricing with batch rollback → three-spec materials → cover → group formation, plus a 12-item pre-launch checklist and rollback matrix; creating the activity itself stays in the admin | Yes (write) | ready |
 | Social matrix | `mzg-publish-sop` | Full publishing flow: accounts → fields → materials → validate → similarity → dry-run → confirmed publish → result check | Yes | ready |
-| Social matrix | `mzg-account-matrix` | Account & environment management: provisioning, posting windows, personas, frequent places, proxy pool (read-only) | Yes (write) | planned |
+| Social matrix | `mzg-account-matrix` | Inventory accounts/groups/hosts/proxies, posting windows, five-dimension personas, frequent places, provisioning, login health checks and off-line playbook | Yes (write) | ready |
 | Data & reporting | `daily-report` | Seven-section daily and comparison-based weekly report from read-only tools, with explicit data gaps | Yes (read) | ready |
 | Data & reporting | `data-reconcile` | Reconciliation and triage: three comparison tables plus a publish-failure decision tree, output as an ID-level discrepancy list | Yes (read) | ready |
 | General office | `meeting-notes` | Three-layer minutes (attributed discussion / numbered decisions / six-field actions) plus full, summary and per-owner versions | No | ready |
@@ -43,7 +43,7 @@ Status: **ready** = usable as-is in `core/skills/`, version 2.0.0; **planned** =
 | General office | `deck-builder` | One-line thesis, storyline, page budget, per-slide cards (conclusion title, three points, evidence, script) | No | ready |
 | General office | `email-composer` | Five registers, subject-states-the-ask skeleton, four-stage follow-up, notice templates, pre-send check | No | ready |
 
-> Skills marked "planned" are never shipped as empty shells. Currently **13 ready / 3 planned**; the five general-office skills need no connector — clone and use.
+> All 16 skills are **ready** — no empty shells. The five general-office skills, multi-channel copy, poster briefs and team building need no connector; the rest take effect once the Ulolo connector is attached, and every write defaults to preview and only lands after explicit confirmation.
 
 ---
 
@@ -72,7 +72,7 @@ Output: two packages in `dist/trae/`, where the zip root *is* the plugin root (`
 
 | Package | Contents | Connector |
 |---|---|---|
-| `ulolo-outdoor-ops-<version>.zip` | Eight outdoor-ops skills (activity posts, multi-platform copy, poster briefs, team building, daily SOPs, reports, reconciliation, publishing SOP) | Required |
+| `ulolo-outdoor-ops-<version>.zip` | Eleven outdoor-ops skills (activity posts, multi-channel copy, poster briefs, team building, customer service, launch checklist, account matrix, daily SOPs, reports, reconciliation, publishing SOP) | Required |
 | `ulolo-office-kit-<version>.zip` | Five office skills (minutes, docs, spreadsheets, decks, email) | Not needed |
 
 Import into Trae's plugin directory; for the connector you may also configure it manually with `connectors/ulolo-mzg/mcp.template.json`.
@@ -84,11 +84,11 @@ node build/build.mjs --platform workbuddy
 node build/zip.mjs --platform workbuddy
 ```
 
-Fifteen zips land in `dist/workbuddy/` (13 skills + connector + expert), each with a single top-level folder named after the asset — submit them one by one:
+Eighteen zips land in `dist/workbuddy/` (16 skills + connector + expert), each with a single top-level folder named after the asset — submit them one by one:
 
 | zip | Contents |
 |---|---|
-| `mzg-publish-sop.zip` and 12 siblings | One skill (`SKILL.md` + templates) |
+| `mzg-publish-sop.zip` and 15 siblings | One skill (`SKILL.md` + templates) |
 | `ulolo-mzg-connector.zip` | Connector (`connector-meta.json`, `token-schema.json`, `mcp.json`, icon, bundled skill) |
 | `outdoor-activity-expert.zip` | Expert (`.codebuddy-plugin/plugin.json`, persona, avatar, bundled skills) |
 
