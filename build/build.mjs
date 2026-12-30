@@ -568,16 +568,19 @@ function main() {
       }
     }
 
-    // 专家装配
-    try {
-      const expertOut = buildExpert(profile, outRoot, perEntity, skillsBase);
-      if (expertOut) {
-        const rel = path.relative(outRoot, expertOut);
-        console.log(`  ✓ 专家 ulolo-outdoor-activity-expert（${perEntity ? '平台工程' : '中性目录'}：${rel}）`);
+    // 专家装配：豆包走 per-entity 平台工程；WorkBuddy 有 expertPackage 段才产中性目录。
+    // Trae 的单包只含 bundle，generic 是纯技能目录 —— 两者都不该出现 experts/
+    if (perEntity || profile.package?.expertPackage) {
+      try {
+        const expertOut = buildExpert(profile, outRoot, perEntity, skillsBase);
+        if (expertOut) {
+          const rel = path.relative(outRoot, expertOut);
+          console.log(`  ✓ 专家 ulolo-outdoor-activity-expert（${perEntity ? '平台工程' : '中性目录'}：${rel}）`);
+        }
+      } catch (e) {
+        failures += 1;
+        console.log(`  ✗ 专家：${e.message}`);
       }
-    } catch (e) {
-      failures += 1;
-      console.log(`  ✗ 专家：${e.message}`);
     }
     if (profile.package?.connectorPackage || profile.package?.expertPackage) {
       try {
