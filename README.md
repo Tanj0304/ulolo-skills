@@ -116,7 +116,8 @@ node build/build.mjs --platform generic
 
 - 问题与建议：GitHub [Issues](https://github.com/Tanj0304/ulolo-skills/issues)
 - 用法交流：GitHub [Discussions](https://github.com/Tanj0304/ulolo-skills/discussions)
-- 商务与接入咨询：`open@youluo.live`（待最终确认后启用）
+- 镜像仓：Gitee [tanj0304/ulolo-skills](https://gitee.com/tanj0304/ulolo-skills)（国内访问更快；Issue 请统一提到 GitHub，两边共用一个待办池）
+- 商务与接入咨询：`open@youluo.live`（启用后生效；在此之前请走 Issues）
 - 官网：<https://www.youluo.live>
 
 提安全问题时请不要开公开 Issue，走 [`SECURITY.md`](SECURITY.md)。
