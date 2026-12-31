@@ -28,7 +28,7 @@
 
 ## 上报
 
-- 行为问题：`conduct@youluo.live`（待最终确认后启用）或私信任一维护者。
+- 行为问题：私信任一维护者（GitHub [@Tanj0304](https://github.com/Tanj0304)），不要发到公开 Issue。
 - 安全问题：见 [`SECURITY.md`](SECURITY.md)，不要走公开渠道。
 
 上报会被当作私密信息处理，未经上报者同意不公开其身份。

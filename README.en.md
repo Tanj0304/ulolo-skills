@@ -178,7 +178,7 @@ In short: **you get the "how", not our machines.** Skills are free to use, modif
 - Issues: <https://github.com/Tanj0304/ulolo-skills/issues>
 - Discussions: <https://github.com/Tanj0304/ulolo-skills/discussions>
 - Mirror: Gitee <https://gitee.com/tanj0304/ulolo-skills> (faster from mainland China; please file issues on GitHub so both sides share one backlog)
-- Business / onboarding: `open@youluo.live` (active once provisioned; use Issues until then)
+- Business / onboarding: open an issue labelled `commercial` at <https://github.com/Tanj0304/ulolo-skills/issues>; capabilities and limits are on <https://www.youluo.live/open/en/>
 - Website: <https://www.youluo.live>
 
 Please do not open a public issue for security reports — see [`SECURITY.md`](SECURITY.md).

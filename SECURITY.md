@@ -4,10 +4,9 @@
 
 **请不要用公开 Issue 报安全问题。** 公开披露会让所有使用者在你修复前暴露。
 
-上报渠道（择一）：
+上报渠道：
 
-- 邮件：`security@youluo.live`（待最终确认后启用；未启用期间用下方备用渠道）
-- GitHub Security Advisory：仓库 `Security` → `Report a vulnerability`（私密，推荐）
+- GitHub Security Advisory：仓库 `Security` → `Report a vulnerability`（私密，**唯一正式渠道**；本仓未在页面上另留邮箱或表单）
 
 请尽量包含：受影响的技能或脚本、复现步骤、影响判断（能读到什么/能改到什么）、你的联系方式。
 
